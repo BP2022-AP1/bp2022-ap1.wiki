@@ -3,7 +3,7 @@ On this page all available logging functions should be explained and when they n
 # Train spawn
 This function should be called when a train is beeing spawned. This should include a train identifier, the type of train, the route (if not specified by schedule), and the position.
 
-# Train disappear
+# Train removal
 This function should be called when a train is beeing removed. This should include a train identifier, the type of train, and the position.
 
 # Train arrives at station
