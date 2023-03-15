@@ -1,4 +1,4 @@
-# Possible types of injected faults
+## Possible types of injected faults
 - 
 -
 
