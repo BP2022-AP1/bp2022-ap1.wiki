@@ -25,4 +25,4 @@ This function is beeing called when setting a signal or changing its state. This
 This function should be called when injecting a fault into the simulation. This should include (the injection id), type of injection, position of injection, duration and some information if required. (Maybe adapt later)
 
 # Fault removal
-This function should be called when removing a fault from the simulation. This should refernce the injection id, that was removed.
+This function should be called when removing a fault from the simulation. This should reference the injection id, that was removed.
