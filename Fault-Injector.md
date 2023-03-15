@@ -2,6 +2,7 @@
 * Tracks
    * blocked
    * speed limit changed
+   * switch is fixed
 * Trains
    * stopped
    * speed
