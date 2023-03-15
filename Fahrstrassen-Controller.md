@@ -7,6 +7,6 @@
 - How far are Fahrstrassen set?
    - fully from platform to platform?
    - from signal to signal?
-   - from track switch to track switch?
+   - from switch to switch?
 - Are block sections set to free as soon as the train leaves the control area?
 - When do trains not run on the right track?
