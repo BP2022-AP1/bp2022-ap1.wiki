@@ -1,79 +1,75 @@
-Welcome to the bp2022-ap1 wiki!
-
-# Architecture
-
 You can find the diagrams in the repository [visual-paradigm-diagrams](https://github.com/BP2022-AP1/visual-paradigm-diagrams/tree/main/diagrams).
 
-## Abstract architecture
+# Abstract architecture
 
 ![Abstract Architecture](https://user-images.githubusercontent.com/45163503/226662247-b3e97595-8cb7-424b-b2fe-e06bebac0cb6.svg)
 
 The diagram shows the abstract architecture as component diagram.
 
-### REST API
+## REST API
 
 The REST API component handles and validates the incoming requests from users or the dashboard.
 
-### Implementor
+## Implementor
 
 The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the TraCICommunicator to start the simulation.
 
-### TraCICommunicator
+## TraCICommunicator
 
 The TraCICommunicator starts and stops the simulation and orchestrates the components. It calls the DataScience module after the completion of the simulation.
 
-### DataScience
+## DataScience
 
 Evaluates the logged data and calculates data.
 
-### Logger
+## Logger
 
 Writes logs to the database.
 
-### FaultInjector
+## FaultInjector
 
 Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
 
-### Spawner
+## Spawner
 
 Spawns trains and people defined by a schedule, parameters or data from outside.
 
-### Interlocking
+## Interlocking
 
 *IN PROGRESS*
 
-### TraCIWrapper
+## TraCIWrapper
 
 Provides utility-functions to edit the simulation.
 
-### SUMO
+## SUMO
 
 Framework for traffic simulation.
 
-## Interaction of components
+# Interaction of components
 
 The interaction between components will be modeled as sequence diagrams.
 
-### Start run
+## Start run
 ![PUT _run_simulation=simulation_id](https://user-images.githubusercontent.com/45163503/226667317-ecc243d7-aecb-4795-b551-0fb8807def0f.svg)
 
-### Stop run
+## Stop run
 ![DELETE _run__id](https://user-images.githubusercontent.com/45163503/226667358-d17cfb5c-806f-47e6-9534-b34880936ec9.svg)
 
-### Get progress of tun
+## Get progress of tun
 ![GET _run__id](https://user-images.githubusercontent.com/45163503/226667335-dab64789-6ef8-4472-8a91-c5d6ac8bf7dd.svg)
 
-### Get results from data science components
+## Get results from data science components
 
 ![GET _component_data-science__id_result_run=run_id](https://user-images.githubusercontent.com/45163503/226668474-cbfc3efb-7d33-4d30-8d0f-c6b88798d1cd.svg)
 
-## Component interfaces
+# Component interfaces
 
 The component interfaces will be modeled as component diagram.
 
 *IN PROGRESS*
 
-## Concrete architecture
+# Concrete architecture
 
 The concrete architecture will be modeled as class diagram.
 
