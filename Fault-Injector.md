@@ -7,7 +7,7 @@
    * stopped
    * speed
    * (person capacity)
-   * 
+   * no departure at all
 * Stations
    * platforms blocked
    * stop not possible
