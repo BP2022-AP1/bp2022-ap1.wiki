@@ -4,9 +4,27 @@ A user is defined by their API key token in the `x-bp2022-ap1-api-key` header.
 
 ## Routes and functionalities
 
+### Token
+
+#### `GET /token`
+
+Get all token if current user is admin.
+
+#### `PUT /token`
+
+Create new token with specified permission specified in body if current user is admin.
+
+#### `GET /token/:id`
+
+Get information about token if current user is admin.
+
+#### `DELETE /token/:id`
+
+Remove token if current user is admin.
+
 ### Simulation configuration
 
-Routes to create, edit or delete a top simulation configuration instance.
+Routes to create, edit or delete a top simulation configuration instance if current user is admin.
 
 #### `GET /simulation`
 
