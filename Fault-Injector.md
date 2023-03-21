@@ -13,4 +13,12 @@
    * stop not possible
    * different platform than usual
 
+## Common attributes all faults share
+* fault type/ID
+* start time
+* end time
+* affected element
+* component
+* (optional) textual description
+
 
