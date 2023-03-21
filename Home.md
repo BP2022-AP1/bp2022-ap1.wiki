@@ -10,9 +10,45 @@ You can find the diagrams in the repository [visual-paradigm-diagrams](https://g
 
 The diagram shows the abstract architecture as component diagram.
 
-*Note*: The FaultInjector contains the Interlocking Controller.
+### REST API
 
-*IN PROGRESS: ADDING INFORMATION ABOUT COMPONENTS*
+The REST API component handles and validates the incoming requests from users or the dashboard.
+
+### Implementor
+
+The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the TraCICommunicator to start the simulation.
+
+### TraCICommunicator
+
+The TraCICommunicator starts and stops the simulation and orchestrates the components. It calls the DataScience module after the completion of the simulation.
+
+### DataScience
+
+Evaluates the logged data and calculates data.
+
+### Logger
+
+Writes logs to the database.
+
+### FaultInjector
+
+Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
+
+### Spawner
+
+Spawns trains and people defined by a schedule, parameters or data from outside.
+
+### Interlocking
+
+*IN PROGRESS*
+
+### TraCIWrapper
+
+Provides utility-functions to edit the simulation.
+
+### SUMO
+
+Framework for traffic simulation.
 
 ## Interaction of components
 
@@ -29,7 +65,7 @@ The interaction between components will be modeled as sequence diagrams.
 
 ### Get results from data science components
 
-*IN PROGRESS*
+![GET _component_data-science__id_result_run=run_id](https://user-images.githubusercontent.com/45163503/226668474-cbfc3efb-7d33-4d30-8d0f-c6b88798d1cd.svg)
 
 ## Component interfaces
 
