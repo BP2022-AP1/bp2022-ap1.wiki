@@ -1,6 +1,29 @@
 Welcome to the bp2022-ap1 wiki!
 
 # Architecture
-Please keep this architecture diagram updated:
 
-[Lucidchart Architecture Diagram](https://lucid.app/lucidchart/550dbdac-ddb5-42ea-a10d-1f1f890055e3/edit?viewport_loc=42%2C-423%2C3169%2C1459%2C0_0&invitationId=inv_889a89f3-3b13-4593-a419-76c9c2909f16)
+## Abstract architecture
+
+![abstract_architecture](https://user-images.githubusercontent.com/45163503/226555731-0a5acfa7-d852-49b5-b61f-fc1d96cbed58.jpg)
+
+The diagram shows the abstract architecture as component diagram.
+
+*Note*: The FaultInjector contains the Interlocking Controller.
+
+## Interaction of components
+
+The interaction between components will be modeled as sequence diagrams.
+
+*IN PROGRESS*
+
+## Component interfaces
+
+The component interfaces will be modeled as component diagram.
+
+*IN PROGRESS*
+
+## Concrete architecture
+
+The concrete architecture will be modeled as class diagram.
+
+*IN PROGRESS*
