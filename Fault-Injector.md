@@ -21,4 +21,6 @@
 * component
 * (optional) textual description
 
+## Different fault types
+The faults are added by means of Double Dispatch. This avoids the need to use a few fault types that require common attributes.
 
