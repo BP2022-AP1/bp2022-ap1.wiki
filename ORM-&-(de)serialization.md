@@ -3,6 +3,9 @@
 ## Peewee
 We use Peewee as ORM. You can find a Quick Start Guide [here](https://docs.peewee-orm.com/en/latest/peewee/quickstart.html).
 
+### Migration
+Migration can be achived with [peewee_migrate](https://github.com/klen/peewee_migrate).
+
 ## Marshmallow
 Marshmallow is a (de)serializatiion library. It can cast objects to json and back. [Here](https://marshmallow.readthedocs.io/en/stable/quickstart.html) you can find the guide.
 
