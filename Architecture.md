@@ -66,7 +66,7 @@ The interaction between components will be modeled as sequence diagrams.
 
 The component interfaces will be modeled as component diagram.
 
-*IN PROGRESS*
+![Interfaces](https://user-images.githubusercontent.com/45163503/227244101-690ef4d4-bf8e-4a34-ac28-2a4f36a37d5a.svg)
 
 # Concrete architecture
 
