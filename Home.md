@@ -21,3 +21,11 @@ Only variable declarations in `os.environ` override variables in `.env.secret`.
 ### `.env.test`
 
 This file contains variables for the test environment.
+
+## poe
+
+We're using `poethepoet` to define some handy commands for development.
+
+### `poe format`
+
+Run `poe format` to run `black` and `isort` in order to prepare prepare a pull request.
