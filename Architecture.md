@@ -51,16 +51,15 @@ Framework for traffic simulation.
 The interaction between components will be modeled as sequence diagrams.
 
 ## Start run
-![PUT _run_simulation=simulation_id](https://user-images.githubusercontent.com/45163503/226667317-ecc243d7-aecb-4795-b551-0fb8807def0f.svg)
+![PUT _run_simulation=simulation_id](https://user-images.githubusercontent.com/45163503/227144884-6957a997-6421-43da-9f03-f5ebbd98d971.svg)
 
 ## Stop run
 ![DELETE _run__id](https://user-images.githubusercontent.com/45163503/226667358-d17cfb5c-806f-47e6-9534-b34880936ec9.svg)
 
-## Get progress of tun
-![GET _run__id](https://user-images.githubusercontent.com/45163503/226667335-dab64789-6ef8-4472-8a91-c5d6ac8bf7dd.svg)
+## Get progress of run
+![GET _run__id](https://user-images.githubusercontent.com/45163503/227145354-c6c2e3b1-f473-43b8-aca9-3984164ce6df.svg)
 
 ## Get results from data science components
-
 ![GET _component_data-science__id_result_run=run_id](https://user-images.githubusercontent.com/45163503/226668474-cbfc3efb-7d33-4d30-8d0f-c6b88798d1cd.svg)
 
 # Component interfaces
