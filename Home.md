@@ -7,9 +7,16 @@ Welcome to the bp2022-ap1 wiki!
 We're using `dotenv` to load environment variables. We have three files that contain environment variables.
 If you want to use an environment variable, please use them from `src/constants.py` or `tests/constants.py`. 
 
-You can find the documentation of `dotenv` here: [dotenv documentation](https://pypi.org/project/python-dotenv/).
+Import the dictionary `constants` from the file `constants.py` and select your wanted environment variable:
+
+```python
+from src.constants import constants
+print(constants["DB_PASSWORD"])
+```
 
 :information_source: We'll probably load them into `os.environ` as soon as the flask application is initialized. 
+
+You can find the documentation of `dotenv` here: [dotenv documentation](https://pypi.org/project/python-dotenv/).
 
 ### `.env.shared`
 
