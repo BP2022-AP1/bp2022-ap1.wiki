@@ -33,7 +33,7 @@ This file contains variables for the test environment.
 
 ## poe
 
-We're using `poethepoet` to define some handy commands for development.
+We're using `poethepoet` to define some handy commands for development. When you're not using the poetry shell, you have to add a `poetry run` before every `poe`.
 
 You can find the documentation of `poe` here: [poe documentation](https://github.com/nat-n/poethepoet)
 
