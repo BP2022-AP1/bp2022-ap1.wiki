@@ -26,7 +26,7 @@ The faults are injected by means of Double Dispatch. This avoids the need to use
 
 ## JSON schema for the input of fault types
 `{
-    "faultID": "integer"\n
+    "faultID": "integer"
     "startTick": "integer"
     "endTick": "integer"
     "affectedElementID": "integer"
