@@ -39,4 +39,16 @@ You can find the documentation of `poe` here: [poe documentation](https://github
 
 ### `poe format`
 
-Run `poe format` to run `black` and `isort` in order to prepare prepare a pull request.
+Run `poe format` to run `black` and `isort` to format the files.
+
+### `poe lint`
+
+Run `poe lint` to run linting tests on `/src` and `/tests`.
+
+### `poe test`
+
+Run `poe test` to run our testing framework.
+
+### `poe ci`
+
+Run `poe ci` to run formatting, linting and testing in preparation for a pull request.
