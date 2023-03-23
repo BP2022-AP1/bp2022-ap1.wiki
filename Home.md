@@ -7,6 +7,8 @@ Welcome to the bp2022-ap1 wiki!
 We're using `dotenv` to load environment variables. We have three files that contain environment variables.
 If you want to use an environment variable, please use them from `src/constants.py` or `test/constants.py`. 
 
+You can find the documentation of `dotenv` here: [dotenv documentation](https://pypi.org/project/python-dotenv/).
+
 :information_source: We'll probably load them into `os,environ` as soon as the flask application is initialized. 
 
 ### `.env.shared`
@@ -25,6 +27,8 @@ This file contains variables for the test environment.
 ## poe
 
 We're using `poethepoet` to define some handy commands for development.
+
+You can find the documentation of `poe` here: [poe documentation](https://github.com/nat-n/poethepoet)
 
 ### `poe format`
 
