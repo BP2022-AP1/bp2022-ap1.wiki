@@ -38,8 +38,12 @@ Run `poe lint` to run linting tests on `/src` and `/tests`.
 
 ### `poe test`
 
-Run `poe test` to run our testing framework.
+Run `poe test` to run our testing framework and starting the test database.
 
 ### `poe ci`
 
 Run `poe ci` to run formatting, linting and testing in preparation for a pull request.
+
+### `poe db`
+
+Run `poe db` to run helper functions for the database. See more about it in [Database Management](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Database-Management)
