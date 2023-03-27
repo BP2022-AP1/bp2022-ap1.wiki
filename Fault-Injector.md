@@ -8,6 +8,7 @@
    * speed
    * (person capacity)
    * no departure at all
+   * changed prio
 * Stations
    * platforms blocked
    * stop not possible
