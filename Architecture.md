@@ -10,38 +10,6 @@ The diagram shows the abstract architecture as component diagram.
 
 The REST API component handles and validates the incoming requests from users or the dashboard.
 
-## Implementor
-
-The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the TraCICommunicator to start the simulation.
-
-## TraCICommunicator
-
-The TraCICommunicator starts and stops the simulation and orchestrates the components. It calls the DataScience module after the completion of the simulation.
-
-## DataScience
-
-Evaluates the logged data and calculates data.
-
-## Logger
-
-Writes logs to the database.
-
-## FaultInjector
-
-Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
-
-## Spawner
-
-Spawns trains and people defined by a schedule, parameters or data from outside.
-
-## Interlocking
-
-*IN PROGRESS*
-
-## TraCIWrapper
-
-Provides utility-functions to edit the simulation.
-
 ## SUMO
 
 Framework for traffic simulation.
@@ -70,6 +38,92 @@ The component interfaces will be modeled as component diagram.
 
 # Concrete architecture
 
-The concrete architecture will be modeled as class diagram.
+The concrete architecture will be modeled as class diagram. Everybody is responsible to update their own interface-classes with [mermaid](https://mermaid.js.org/syntax/classDiagram.html).
 
-*IN PROGRESS*
+## Implementor
+
+The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the TraCICommunicator to start the simulation.
+
+```mermaid
+classDiagram
+  class IImplementor{
+  }
+```
+
+## TraCICommunicator
+
+It calls the DataScience module after the completion of the simulation.
+
+```mermaid
+classDiagram
+  class ITraCICommunicator {
+  }
+```
+
+## DataScience
+
+Evaluates the logged data and calculates data.
+
+```mermaid
+classDiagram
+  class IAnalysisCalculator {
+  }
+  class IAnalysisResult {
+  }
+```
+
+## Logger
+
+Writes logs to the database.
+
+```mermaid
+classDiagram
+  class ILogCreator {
+  }
+  class ILogCollector {
+  }
+```
+
+## FaultInjector
+
+Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
+
+```mermaid
+classDiagram
+  class IFaultInjector {
+  }
+```
+
+## Spawner
+
+Spawns trains and people defined by a schedule, parameters or data from outside.
+
+```mermaid
+classDiagram
+  class ISpawner {
+  }
+  class ISpawnerRestrictor {
+  }
+```
+
+## Interlocking
+
+```mermaid
+classDiagram
+  class IInterlocking {
+  }
+  class IInterlockingRestrictor {
+  }
+```
+
+## TraCIWrapper
+
+Provides utility-functions to edit the simulation.
+
+```mermaid
+classDiagram
+  class ISimulationObjects {
+  }
+  class ISimulationObjectsUpdater {
+  }
+```
