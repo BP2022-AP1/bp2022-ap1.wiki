@@ -107,6 +107,7 @@ classDiagram
 ```
 
 ## Interlocking
+I am unsure, if ISimulationObjects is needed, as it would only be used to manipulate attributes of trains, which are already given from the BP2022APInfrastructureProvider.
 
 ```mermaid
 classDiagram
