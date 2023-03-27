@@ -154,8 +154,54 @@ Provides utility-functions to edit the simulation.
 
 ```mermaid
 classDiagram
-  class ISimulationObjects {
+  SimulationObject <|-- Train
+  SimulationObject <|-- Signal
+  SimulationObject <|-- Edge
+  SimulationObject <|-- Switch
+
+  note for InfrastructureProvider "yaramo_* is the yaramo uuid\ntarget_orientation is one of 'left', 'right'\ntarget_state is on of 'halt', 'go'"
+
+  class SimulationObject {
+    +traci_id: String
+    +update(updates: Dict)
+    +add_subscriptions()
   }
-  class ISimulationObjectsUpdater {
+
+  class Train {
+    +track: Edge
+    +position: Tuple[Float, Float]
+    +speed: Float
+    +route: String
+    +max_speed: Float
+    +timetable: Timetable
+    +new(name: String, route: String, vehicle_type: String, from_traci: bool = false)
+  }
+
+  class Signal {
+    +state: String
+  }
+
+  class Edge {
+    
+  }
+
+  class Switch {
+    
+  }
+
+  class InfrastructureProvider{
+    -simulation: SimulationComponent
+    +turn_point(yaramo_point: String, target_orientation: String)
+    +set_signal_state(yaramo_signal: String, target_state: String)
+    +tds_count_in(track_segment_id: String)
+    +tds_count_out(track_segment_id: String)
+  }
+
+  class SimulationComponent {
+    +trains: List[Train]
+    +signals: List[Signal]
+    +edges: List[Edge]
+    +simulation_objects: List[SimulationObject]
+    +next_tick(tick: int)
   }
 ```
