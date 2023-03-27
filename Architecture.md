@@ -107,7 +107,7 @@ classDiagram
 ```
 
 ## Interlocking
-I am unsure, if ISimulationObjects is needed, as it would only be used to manipulate attributes of trains, which are already given from the BP2022APInfrastructureProvider.
+I am unsure, if ISimulationObjects is needed, as it would only be used to manipulate attributes of trains, which are already given from the BP2022APInfrastructureProvider. Also in this version there is no IInterlocking, because the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
 
 ```mermaid
 classDiagram
