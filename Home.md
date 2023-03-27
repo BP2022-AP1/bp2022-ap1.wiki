@@ -47,3 +47,13 @@ Run `poe ci` to run formatting, linting and testing in preparation for a pull re
 ### `poe db`
 
 Run `poe db` to run helper functions for the database. See more about it in [Database Management](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Database-Management)
+
+## Dependency groups
+
+### main
+
+A main dependency has a direct impact to the product and user.
+
+### dev
+
+A dev dependency doesn't directly impact the product, e.g., linting or command definition.
