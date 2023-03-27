@@ -2,7 +2,7 @@ You can find the diagrams in the repository [visual-paradigm-diagrams](https://g
 
 # Abstract architecture
 
-![Abstract Architecture](https://user-images.githubusercontent.com/45163503/226662247-b3e97595-8cb7-424b-b2fe-e06bebac0cb6.svg)
+![Abstract Architecture](https://user-images.githubusercontent.com/45163503/227899943-c1ac3b82-c3ef-4fe5-9bba-9c7703371eca.svg)
 
 The diagram shows the abstract architecture as component diagram.
 
@@ -66,7 +66,7 @@ The interaction between components will be modeled as sequence diagrams.
 
 The component interfaces will be modeled as component diagram.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/227244101-690ef4d4-bf8e-4a34-ac28-2a4f36a37d5a.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/227899997-d63c3d72-dbbc-42dd-81fe-f9eadf442abc.svg)
 
 # Concrete architecture
 
