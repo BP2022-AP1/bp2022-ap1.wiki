@@ -1,7 +1,7 @@
 By running `bin/db` you can manage the `dev` database and the `test` database.
 
 ## Running
-Both databases run inside a docker container. To start one of these containers run `poe db run dev` for the `dev` database or `poe db run test` for the `test` database. The latter should not be necessary because executing `poe test` will automatically run the `test` database, drop and recreate all its tables, run the tests and then stop the database container again. 
+Both databases run inside a docker container. Therefore, you have to be part of the `docker` group on linux os. To start one of these containers run `poe db run dev` for the `dev` database or `poe db run test` for the `test` database. The latter should not be necessary because executing `poe test` will automatically run the `test` database, drop and recreate all its tables, run the tests and then stop the database container again. 
 
 Both databases will be available at localhost:5432.
 
