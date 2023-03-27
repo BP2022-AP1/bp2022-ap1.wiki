@@ -95,3 +95,10 @@ Delete a run and the connected results. If the run is still running, it'll cance
 ## API Definition (OpenAPI3)
 
 *IN PROGRESS*
+
+## Postman
+
+Postman provides a API testing, definition and documenting tools. We use a shared workspace to collaborate (please ask Antony for access if needed).
+You can define APIs with OpenAPI3, build HTTP requests and generate flask code and documentation. 
+Use the built HTTP requests to test the API locally.
+Checkout the postman [learning center](https://learning.postman.com/docs/introduction/overview/) to get use to it.
