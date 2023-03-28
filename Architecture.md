@@ -224,56 +224,72 @@ Provides utility-functions to edit the simulation.
 
 ```mermaid
 classDiagram
-  SimulationObject <|-- Train
-  SimulationObject <|-- Signal
-  SimulationObject <|-- Edge
-  SimulationObject <|-- Switch
+    ISimulationObject <|-- ISimulationTrain
+    ISimulationObject <|-- ISimulationNode
+    ISimulationNode <|-- ISimulationSignal
+    ISimulationNode <|-- ISimulationSwitch
+    ISimulationObject <|-- ISimulationTrack
+    ISimulationObject <|-- ISimulationPlatform
 
-  note for InfrastructureProvider "yaramo_* is the yaramo uuid\ntarget_orientation is one of 'left', 'right'\ntarget_state is on of 'halt', 'go'"
+    class ISimulationObject {
+        +traci_id
+        +update(updates: dict)
+        +add_subscription() -> int
+    }
 
-  class SimulationObject {
-    +traci_id: String
-    +update(updates: Dict)
-    +add_subscriptions()
-  }
+    class ISimulationTrain {
+        +current_track: ISimulationTrack
+        +priority: int
+        +position: tuple[float, float]
+        +speed: float
+        +max_speed: float
+        +route: String
+        +timetable: ITimetable
+        +new(train_type: String, platform: ISimulationPlatform, timetable: ITimetable)
+    }
 
-  class Train {
-    +track: Edge
-    +position: Tuple[Float, Float]
-    +speed: Float
-    +route: String
-    +max_speed: Float
-    +timetable: Timetable
-    +new(name: String, route: String, vehicle_type: String, from_traci: bool = false)
-  }
+    class ISimulationSignal {
+        +state: Enum[Halt, Go]
+    }
 
-  class Signal {
-    +state: String
-  }
+    class ISimulationNode {
+        +position: tuple[float, float]
+    }
 
-  class Edge {
-    
-  }
+    class ISimulationSwitch {
+        +state: Enum[Left, Right]
+    }
 
-  class Switch {
-    
-  }
+    class ISimulationTrack {
+        +blocked: bool
+        +speed_limit: float
+    }
 
-  class InfrastructureProvider{
-    -simulation: SimulationComponent
-    +turn_point(yaramo_point: String, target_orientation: String)
-    +set_signal_state(yaramo_signal: String, target_state: String)
-    +tds_count_in(track_segment_id: String)
-    +tds_count_out(track_segment_id: String)
-  }
+    class ISimulationPlatform {
+        +edge: ISimulationEdge
+        +station_name: String
+        +platform_number: String
+        +blocked: bool
+    }
 
-  class SimulationComponent {
-    +trains: List[Train]
-    +signals: List[Signal]
-    +edges: List[Edge]
-    +simulation_objects: List[SimulationObject]
-    +next_tick(tick: int)
-  }
+    class IInfrastructureProvider {
+        -simulation: SimulationComponent
+        +turn_point(yaramo_point: String, target_orientation: String)
+        +set_signal_state(yaramo_signal: String, target_state: String)
+        +tds_count_in_callback(callback: Callable)
+        +tds_count_out_callback(callback: Callable)
+
+    }
+
+    class ISimulationObjectsUpdater {
+        objects: List[ISimulationObject]
+        trains: List[ISimulationTrain]
+        signals: List[ISimulationSignal]
+        switches: List[ISimulationSwitch]
+        edges: List[ISimulationEdge]
+        platforms: List[ISimulationPlatform]
+        +nextTick(tick: int)
+    }
 ```
 
 # Database Class Diagram
