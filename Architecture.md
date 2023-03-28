@@ -375,6 +375,9 @@ def new_thing() -> IClassname2:
     return Classname2()  # This is the right way.
 ```
 
+### Docstrings
+To avoid duplication, docstrings will only be inside the real classes. Protocols will not have docstrings.
+
 ### Further Reading
 [Building Implicit Interfaces in Python with Protocol Classes](https://andrewbrookins.com/technology/building-implicit-interfaces-in-python-with-protocol-classes/)
 
