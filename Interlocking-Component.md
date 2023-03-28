@@ -27,7 +27,7 @@ classDiagram
         + tds_count_out(track_segment_id)
     }
     class IInterlockingRestrictor{
-        + insertTrackBroken()
+        + insertTrackBroken(track)
     }
     class RouteController{
         + checkIfNewFahrstrasseIsNeeded(train, track_segment_id)
