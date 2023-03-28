@@ -205,3 +205,9 @@ classDiagram
     +next_tick(tick: int)
   }
 ```
+
+# Database Class Diagram
+
+```mermaid
+
+```
