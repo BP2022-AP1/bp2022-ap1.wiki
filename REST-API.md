@@ -86,7 +86,7 @@ Create and starts a new run given a simulation configuration. Returns id connect
 
 Return information about the run, e.g., the progress.
 
-### `DELETE /simulation/:id`
+### `DELETE /run/:id`
 
 Delete a run and the connected results. If the run is still running, it'll cancel it.
 
