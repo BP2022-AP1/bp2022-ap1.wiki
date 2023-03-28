@@ -57,6 +57,18 @@ It calls the DataScience module after the completion of the simulation.
 ```mermaid
 classDiagram
   class ITraCICommunicator {
+    +progress: float
+    +sumo_running: bool
+    -configuration: String
+    -components
+    -current_tick: int
+    -max_tick: int
+
+    +ITraciCommunictor(components: List[IComponent], max_tick: int, sumo_port: int, sumo_configuration: String)
+    +add_component(IComponent)
+    +start()
+    +stop()
+    -simulation_step()
   }
 ```
 
