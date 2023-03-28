@@ -90,8 +90,34 @@ Inject faults into the Spawner or Interlocking to test the robustness of the sim
 
 ```mermaid
 classDiagram
+  FaultInjector <-- IFaultInjector
+  Fault <|-- PlatformBlockedFault
+  Fault <|-- TrackBlockedFault
+
+
+  class FaultInjector {
+    + faults: list[Fault]
+    + next_tick(tick)
+  }
+
   class IFaultInjector {
     + next_tick(tick)
+    + create()
+  }
+
+  class Fault {
+    + config: FaultConfig
+    + inject_fault(component)
+    + resolve_fault(component)
+    + next_tick(tick)
+  }
+
+  class PlatformBlockedFault {
+    + config: PlatformBlockedFaultConfig
+  }
+
+  class TrackBlockedFault {
+    + config: TrackBlockedFaultConfig
   }
 ```
 
