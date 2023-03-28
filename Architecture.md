@@ -91,6 +91,7 @@ Inject faults into the Spawner or Interlocking to test the robustness of the sim
 ```mermaid
 classDiagram
   class IFaultInjector {
+    + next_tick(tick)
   }
 ```
 
