@@ -97,6 +97,12 @@ classDiagram
   Fault <|-- TrainCancelledFault
   Fault <|-- TrainPrioFault
   Fault <|-- TrainSpeedFault
+  PlatformBlockedFault <-- PlatformBlockedFaultConfig
+  TrackBlockedFault <-- TrackBlockedFaultConfig
+  TrackSpeedLimitFault <-- TrackSpeedLimitFaultConfig
+  TrainCancelledFault <-- TrainCancelledFaultConfig
+  TrainPrioFault <-- TrainPrioFaultConfig
+  TrainSpeedFault <-- TrainSpeedFaultConfig
 
 
   class FaultInjector {
@@ -137,6 +143,37 @@ classDiagram
   }
 
   class TrainSpeedFault {
+    +config: TrainSpeedFaultConfig
+  }
+
+  class FaultConfig {
+    +config: FaultConfig
+    +inject_fault(component)
+    +resolve_fault(component)
+    +next_tick(tick)
+  }
+
+  class PlatformBlockedFaultConfig {
+    +config: PlatformBlockedFaultConfig
+  }
+
+  class TrackBlockedFaultConfig {
+    +config: TrackBlockedFaultConfig
+  }
+
+  class TrackSpeedLimitFaultConfig {
+    +config: TrackSpeedLimitFaultConfig
+  }
+
+  class TrainCancelledFaultConfig {
+    +config: TrainCancelledFaultConfig
+  }
+
+  class TrainPrioFaultConfig {
+    +config: TrainPrioFaultConfig
+  }
+
+  class TrainSpeedFaultConfig {
     +config: TrainSpeedFaultConfig
   }
 ```
