@@ -11,6 +11,7 @@ classDiagram
     Interlocking <--> BP2022APInfrastructureProvider
     RouteController <-- BP2022APInfrastructureProvider
     InfrastructureProvider <|-- BP2022APInfrastructureProvider
+    IInterlocking --> RouteController
     class Interlocking{
         + prepare(yaramo_topoloy)
         + reset()
