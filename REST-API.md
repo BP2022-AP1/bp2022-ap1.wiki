@@ -90,9 +90,18 @@ Return information about the run, e.g., the progress.
 
 Delete a run and the connected results. If the run is still running, it'll cancel it.
 
-# API Definition (OpenAPI3)
+# API Definition (OpenAPI 3.0)
 
-*IN PROGRESS*
+We use the OpenAPI 3.0 to describe our REST APIs. You can find the API Definition in `postman/`.
+Some helpful resources are the [OpenAPI 3.0 Tutorial by Smartbear](https://support.smartbear.com/swaggerhub/docs/tutorials/openapi-3-tutorial.html) and the [OpenAPI 3.0 Documentation by Swagger](https://swagger.io/docs/specification/about/).
+
+### `/postman/schemas`
+
+You can find the definition of component schemas in `/postman/schemas`. These contain the definition of the configuration classes in OpenAPI 3.0. 
+
+### `/postman/paths`
+
+You can find in `/postman/paths` the definition of the endpoints and the allowed HTTP request, including the expected responses.
 
 # Postman
 
