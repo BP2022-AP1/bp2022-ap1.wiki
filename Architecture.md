@@ -199,7 +199,7 @@ I am unsure, if ISimulationObjects is needed, as it would only be used to manipu
 ```mermaid
 classDiagram
     class IInterlockingRestrictor{
-        + insertTrackBroken(track: track_id)
+        + insertTrackBroken(track)
     }
     class IInterlocking{
         + next_tick(tick: int)
