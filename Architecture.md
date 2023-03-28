@@ -97,12 +97,19 @@ classDiagram
   Fault <|-- TrainCancelledFault
   Fault <|-- TrainPrioFault
   Fault <|-- TrainSpeedFault
+  Fault <-- FaultConfig
   PlatformBlockedFault <-- PlatformBlockedFaultConfig
   TrackBlockedFault <-- TrackBlockedFaultConfig
   TrackSpeedLimitFault <-- TrackSpeedLimitFaultConfig
   TrainCancelledFault <-- TrainCancelledFaultConfig
   TrainPrioFault <-- TrainPrioFaultConfig
   TrainSpeedFault <-- TrainSpeedFaultConfig
+  FaultConfig <|-- PlatformBlockedFaultConfig
+  FaultConfig <|-- TrackBlockedFaultConfig
+  FaultConfig <|-- TrackSpeedLimitFaultConfig
+  FaultConfig <|-- TrainCancelledFaultConfig
+  FaultConfig <|-- TrainPrioFaultConfig
+  FaultConfig <|-- TrainSpeedFaultConfig
 
 
   class FaultInjector {
