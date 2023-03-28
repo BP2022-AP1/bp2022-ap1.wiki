@@ -93,31 +93,51 @@ classDiagram
   FaultInjector <-- IFaultInjector
   Fault <|-- PlatformBlockedFault
   Fault <|-- TrackBlockedFault
+  Fault <|-- TrackSpeedLimitFault
+  Fault <|-- TrainCancelledFault
+  Fault <|-- TrainPrioFault
+  Fault <|-- TrainSpeedFault
 
 
   class FaultInjector {
-    + faults: list[Fault]
-    + next_tick(tick)
+    +faults: list[Fault]
+    +next_tick(tick)
   }
 
   class IFaultInjector {
-    + next_tick(tick)
-    + create()
+    +next_tick(tick)
+    +create()
   }
 
   class Fault {
-    + config: FaultConfig
-    + inject_fault(component)
-    + resolve_fault(component)
-    + next_tick(tick)
+    +config: FaultConfig
+    +inject_fault(component)
+    +resolve_fault(component)
+    +next_tick(tick)
   }
 
   class PlatformBlockedFault {
-    + config: PlatformBlockedFaultConfig
+    +config: PlatformBlockedFaultConfig
   }
 
   class TrackBlockedFault {
-    + config: TrackBlockedFaultConfig
+    +config: TrackBlockedFaultConfig
+  }
+
+  class TrackSpeedLimitFault {
+    +config: TrackSpeedLimitFaultConfig
+  }
+
+  class TrainCancelledFault {
+    +config: TrainCancelledFaultConfig
+  }
+
+  class TrainPrioFault {
+    +config: TrainPrioFaultConfig
+  }
+
+  class TrainSpeedFault {
+    +config: TrainSpeedFaultConfig
   }
 ```
 
