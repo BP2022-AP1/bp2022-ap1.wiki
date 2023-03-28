@@ -90,7 +90,7 @@ Inject faults into the Spawner or Interlocking to test the robustness of the sim
 
 ```mermaid
 classDiagram
-  FaultInjector <-- IFaultInjector
+  Fault <-- FaultInjector
   Fault <|-- PlatformBlockedFault
   Fault <|-- TrackBlockedFault
   Fault <|-- TrackSpeedLimitFault
