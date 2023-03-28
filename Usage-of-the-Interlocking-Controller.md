@@ -1,3 +1,46 @@
+# Architecture
+
+I am unsure, if ISimulationObjects is needed, as it would only be used to manipulate attributes of trains, which are already given from the BP2022APInfrastructureProvider. Also in this version there is no IInterlocking, because the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
+
+```mermaid
+classDiagram
+    IInterlockingRestrictor --> RouteController
+    RouteController --> Router
+    RouteController --> Interlocking
+    RouteController --> ISimulationObjects
+    Interlocking <--> BP2022APInfrastructureProvider
+    RouteController <-- BP2022APInfrastructureProvider
+    InfrastructureProvider <|-- BP2022APInfrastructureProvider
+    class Interlocking{
+        + prepare(yaramo_topoloy)
+        + reset()
+        + print_state()
+        + set_route(yaramo_route)
+        + free_route(yaramo_route)
+    }
+    class InfrastructureProvider{
+        + turn_point(yaramo_point, target_orientation)
+        + set_signal_state(yaramo_signal, target_state)
+        + set_tds_count_in_callback(tds_count_in_callback)
+        + tds_count_in(track_segment_id)
+        + set_tds_count_out_callback(tds_count_out_callback)
+        + tds_count_out(track_segment_id)
+    }
+    class IInterlockingRestrictor{
+        + insertTrackBroken()
+    }
+    class RouteController{
+        + checkIfNewFahrstrasseIsNeeded(train, track_segment_id)
+        + checkAllFahrstrassenForFailures()
+    }
+    class Router{
+        + getRoute(start_track_segment_id, end_track_segment_id)
+    }
+    class BP2022APInfrastructureProvider{
+        + tds_count_in(train, track_segment_id)
+    }
+```
+
 # Domain questions
 
 - How much distance needs to be between two trains?
