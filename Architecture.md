@@ -114,12 +114,8 @@ classDiagram
 
   class FaultInjector {
     +faults: list[Fault]
+    add_fault(Fault)
     +next_tick(tick)
-  }
-
-  class IFaultInjector {
-    +next_tick(tick)
-    +create()
   }
 
   class Fault {
