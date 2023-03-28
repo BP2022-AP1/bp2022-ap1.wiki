@@ -1,6 +1,6 @@
 # Architecture
 
-Also in this version there is no IInterlocking, because the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
+I am unsure, if IInterlocking is needed, as the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
 
 ```mermaid
 classDiagram
@@ -28,6 +28,9 @@ classDiagram
     }
     class IInterlockingRestrictor{
         + insertTrackBroken(track)
+    }
+    class IInterlocking{
+        + next_tick(tick: int)
     }
     class RouteController{
         + checkIfNewFahrstrasseIsNeeded(train, track_segment_id)
