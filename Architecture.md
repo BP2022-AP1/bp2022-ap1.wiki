@@ -200,6 +200,10 @@ Spawns trains and people defined by a schedule, parameters or data from outside.
 ```mermaid
 classDiagram
   class ISpawner {
+    +config: SpawnerConfig
+    +schedules: list[Schedule]
+    +add_schedule(schedule: Schedule) -> int
+    +remove_schedule(schedule_id: int)
   }
   class ISpawnerRestrictor {
   }
