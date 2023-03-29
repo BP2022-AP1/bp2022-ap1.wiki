@@ -206,6 +206,8 @@ classDiagram
     +remove_schedule(schedule_id: int)
   }
   class ISpawnerRestrictor {
+    +block_schedule(schedule_id: int)
+    +unblock_schedule(schedule_id: int)
   }
 ```
 
