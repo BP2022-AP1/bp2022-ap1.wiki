@@ -7,7 +7,7 @@
    * stopped
    * speed
    * (person capacity)
-   * no departure at all
+   * no departure at all (this is done by blocking a schedule)
    * changed prio
 * Stations
    * platforms blocked
