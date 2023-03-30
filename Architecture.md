@@ -214,6 +214,8 @@ classDiagram
 ## Interlocking
 I am unsure, if IInterlocking is needed, as the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
 
+IInterlocking can be used to call next_tick in order for the interlocking controller to compute the next tick.
+
 ```mermaid
 classDiagram
     class IInterlockingRestrictor{
