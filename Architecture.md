@@ -34,7 +34,7 @@ The interaction between components will be modeled as sequence diagrams.
 
 The component interfaces will be modeled as component diagram.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/227954296-c848af64-8dbe-4a52-a501-c3ceba6c6799.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/228814752-52c21b7a-3ccc-44da-886c-50454e2e2138.svg)
 
 # Concrete architecture
 
@@ -205,7 +205,7 @@ classDiagram
     +add_schedule(schedule: Schedule) -> int
     +remove_schedule(schedule_id: int)
   }
-  class ISpawnerRestrictor {
+  class ISpawnerDisruptor {
     +block_schedule(schedule_id: int)
     +unblock_schedule(schedule_id: int)
   }
