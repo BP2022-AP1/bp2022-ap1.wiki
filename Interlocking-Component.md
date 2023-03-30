@@ -4,7 +4,7 @@ I am unsure, if IInterlocking is needed, as the interlocking Component does not 
 
 ```mermaid
 classDiagram
-    IInterlockingRestrictor --> RouteController
+    IInterlockingDisruptor --> RouteController
     RouteController --> Router
     RouteController --> Interlocking
     RouteController --> ISimulationTrain
