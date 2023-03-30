@@ -15,7 +15,7 @@
    * different platform than usual
 
 ## Common attributes all faults share
-* fault type/ID
+* fault ID
 * start time
 * end time
 * affected element
