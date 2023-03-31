@@ -6,6 +6,7 @@ I am unsure, if IInterlocking is needed, as the interlocking Component does not 
 classDiagram
     IInterlockingDisruptor --> RouteController
     RouteController --> Router
+    RouteController --> InterlockingConfiguration
     RouteController --> Interlocking
     RouteController --> ISimulationTrain
     Interlocking <--> BP2022APInfrastructureProvider
@@ -27,8 +28,11 @@ classDiagram
         + set_tds_count_out_callback(tds_count_out_callback)
         + tds_count_out(track_segment_id)
     }
-    class IInterlockingRestrictor{
+    class IInterlockingDisruptor {
         + insertTrackBroken(track)
+    }
+    class InterlockingConfiguration{
+        + dynamicRouting: Boolean
     }
     class IInterlocking{
         + next_tick(tick: int)
