@@ -350,6 +350,7 @@ classDiagram
     }
 
     class Run {
+    +UUID id
     }
 
     class LogEntry {
