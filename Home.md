@@ -4,11 +4,9 @@ Welcome to the bp2022-ap1 wiki!
 
 ## Environment variables
 
-We're using `dotenv` to load environment variables. We have three files that contain environment variables.
+We're using poe to load environment variables.
 
-The dotenv values are imported in the configuration file `config.py` of the future flask application.
-
-You can find the documentation of `dotenv` here: [dotenv documentation](https://pypi.org/project/python-dotenv/).
+We have three files that contain environment variables.
 
 ### `.env.shared`
 
