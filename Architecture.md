@@ -304,8 +304,111 @@ classDiagram
 
 # Database Class Diagram
 
-```mermaid
+The following diagram show the database schema. 
 
+The classes `Track` and `Platform` are not part of the database. You can find the corresponding ids of the platform in an app configuration file and ids of the tracks in the SUMO-XML.
+
+Please keep in mind that m:n relations are implemented as reference table.
+
+```mermaid
+classDiagram
+    FaultConfiguration <|-- PlatformBlockedFaultConfiguration
+    FaultConfiguration <|-- ScheduleBlockedFaultConfiguration
+    FaultConfiguration <|-- TrainSpeedFaultConfiguration
+    FaultConfiguration <|-- TrackSpeedLimitFaultConfiguration
+    FaultConfiguration <|-- TrackBlockedFaultConfiguration
+    FaultConfiguration <|-- TrainPrioFaultConfiguration
+
+    Token -- SimulationConfiguration
+    SimulationConfiguration "1" *-- "1" DataScienceConfiguration
+    SimulationConfiguration "1" *-- "0..*" FaultConfiguration
+    SimulationConfiguration "1" *-- "1" InterlockingConfiguration
+    SimulationConfiguration "1" *-- "1" SpawnerConfiguration
+
+    SimulationConfiguration "1" -- "0..*" Run
+    Run "1" o-- "0..*" LogEntry
+    DataScienceConfiguration "1" -- "?" DataScienceResult
+    DataScienceResult "?" -- "1" Run
+
+    SpawnerConfiguration "1" o-- "0..*" Schedule
+    ScheduleBlockedFaultConfiguration "0..*" -- "1" Schedule
+
+    TrackBlockedFaultConfiguration "0..*" -- "1" Track
+    TrackSpeedLimitFaultConfiguration "0..*" -- "1" Track
+    PlatformBlockedConfiguration "0..*" -- "1" Platform
+
+    class SimulationConfiguration {
+
+    }
+
+    class Token {
+
+    }
+
+    class Run {
+
+    }
+
+    class LogEntry {
+
+    }
+
+    class DataScienceConfiguration {
+
+    }
+
+    class DataScienceResult {
+
+    }
+
+    class FaultConfiguration {
+
+    }
+
+    class PlatformBlockedFaultConfiguration {
+
+    }
+
+    class ScheduleBlockedFaultConfiguration {
+
+    }
+
+    class TrainSpeedFaultConfiguration {
+
+    }
+
+    class TrackSpeedLimitFaultConfiguration {
+
+    }
+
+    class TrackBlockedFaultConfiguration {
+
+    }
+
+    class TrainPrioFaultConfiguration {
+
+    }
+
+    class SpawnerConfiguration {
+
+    }
+
+    class Schedule {
+
+    }
+
+    class InterlockingConfiguration {
+
+    }
+
+    class Track {
+
+    }
+
+    class Platform {
+
+    }
+    
 ```
 
 # Class types
