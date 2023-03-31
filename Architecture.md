@@ -398,7 +398,7 @@ classDiagram
     }
 
     class InterlockingConfiguration {
-
+        + dynamicRouting: Boolean
     }
 
     class Track {
