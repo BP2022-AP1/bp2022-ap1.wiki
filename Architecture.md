@@ -338,15 +338,18 @@ classDiagram
     PlatformBlockedFaultConfiguration "0..*" -- "1" Platform
 
     class SimulationConfiguration {
-
+    +UUID id
+    +String description
     }
 
     class Token {
-
+    +UUID id
+    +String permission
+    +String name
+    +String hashedToken
     }
 
     class Run {
-
     }
 
     class LogEntry {
