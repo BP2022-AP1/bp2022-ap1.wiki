@@ -335,7 +335,7 @@ classDiagram
 
     TrackBlockedFaultConfiguration "0..*" -- "1" Track
     TrackSpeedLimitFaultConfiguration "0..*" -- "1" Track
-    PlatformBlockedConfiguration "0..*" -- "1" Platform
+    PlatformBlockedFaultConfiguration "0..*" -- "1" Platform
 
     class SimulationConfiguration {
 
