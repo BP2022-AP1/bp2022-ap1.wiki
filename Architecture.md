@@ -91,6 +91,15 @@ Writes logs to the database.
 ```mermaid
 classDiagram
   class ILogCreator {
+    +spawn_train(train_id: int)
+    +remove_train(train_id: int)
+    +arrival_train(train_id: int, station_id: int)
+    +departure_train(train_id: int, station_id: int)
+    +create_fahrstrasse(fahrstrasse: any)
+    +remove_fahrstrasse(fahrstrasse: any)
+    +set_signal(signal_id: int, state_before: int, state_after: int)
+    +inject_fault(injection_id: int, fault_type: int, injection_position: any, duration: int)
+    +remove_fault(injection_id: int)
   }
   class ILogCollector {
   }
