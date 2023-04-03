@@ -38,11 +38,11 @@ classDiagram
         + next_tick(tick: int)
     }
     class RouteController{
-        + checkIfNewFahrstrasseIsNeeded(train, track_segment_id)
-        + checkAllFahrstrassenForFailures()
+        + check_if_new_fahrstrasse_is_needed(train, track_segment_id)
+        + check_all_fahrstrassen_for_failures()
     }
     class Router{
-        + getRoute(start_track_segment_id, end_track_segment_id)
+        + get_route(start_track_segment_id, end_track_segment_id)
     }
     class BP2022APInfrastructureProvider{
         + tds_count_in(train, track_segment_id)
