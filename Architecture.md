@@ -340,7 +340,7 @@ classDiagram
     DataScienceConfiguration "1" -- "?" DataScienceResult
     DataScienceResult "?" -- "1" Run
 
-    SpawnerConfiguration "1" o-- "0..*" Schedule
+    SpawnerConfiguration "0..*" -- "0..*" Schedule
     ScheduleBlockedFaultConfiguration "0..*" -- "1" Schedule
 
     TrackBlockedFaultConfiguration "0..*" -- "1" Track
