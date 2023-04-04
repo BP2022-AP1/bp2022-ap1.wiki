@@ -1,6 +1,6 @@
 ### Without signing in
 
-Visit [coveralls.io](https://coveralls.io/github/BP2022-AP1/bp2022-ap1)
+Visit [coveralls.io/github/BP2022-AP1/bp2022-ap1](https://coveralls.io/github/BP2022-AP1/bp2022-ap1)
 
 ### With signing in
 
