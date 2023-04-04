@@ -406,8 +406,32 @@ classDiagram
 
     }
 
-    class Schedule {
+    class ScheduleStrategy {
+        + should_spawn(tick: int): bool
+    }
 
+    class RegularScheduleStrategy {
+        + start_tick: int
+        + frequency: int
+    }
+
+    ScheduleStrategy <|-- RegularScheduleStrategy
+    Schedule <|-- TrainSchedule
+    Schedule "1" o-- "0..*" ScheduleStrategy    
+
+    class Schedule {
+        + maybe_spawn(tick: int, traci_wrapper: ITraCiWrapper)
+        + block()
+        + unblock()
+    }
+
+    class TrainSchedule {
+        + train_type: str
+    }
+
+    class TrainScheduleXSimulationPlatform {
+        + simulation_platform_id: str
+        + index: int
     }
 
     class InterlockingConfiguration {
