@@ -234,6 +234,7 @@ classDiagram
     }
     class IRouteController{
         + set_spawn_route(train)
+        + start_interlocking()
     }
 ```
 
