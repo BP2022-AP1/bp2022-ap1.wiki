@@ -5,6 +5,7 @@ I am unsure, if IInterlocking is needed, as the interlocking Component does not 
 ```mermaid
 classDiagram
     IInterlockingDisruptor --> RouteController
+    IRouteController <|-- RouteController
     RouteController --> Router
     RouteController --> InterlockingConfiguration
     RouteController --> Interlocking
@@ -29,6 +30,9 @@ classDiagram
     }
     class IInterlockingDisruptor {
         + insertTrackBroken(track)
+    }
+    class IRouteController{
+        + set_spawn_route(train)
     }
     class InterlockingConfiguration{
         + dynamicRouting: Boolean
