@@ -19,7 +19,7 @@ Framework for traffic simulation.
 The interaction between components will be modeled as sequence diagrams.
 
 ## Start run
-![PUT _run_simulation=simulation_id](https://user-images.githubusercontent.com/45163503/227144884-6957a997-6421-43da-9f03-f5ebbd98d971.svg)
+![PUT _run](https://user-images.githubusercontent.com/45163503/229766659-143e8429-91f2-4847-80d2-ab6d35faa5f7.svg)
 
 ## Stop run
 ![DELETE _run__id](https://user-images.githubusercontent.com/45163503/226667358-d17cfb5c-806f-47e6-9534-b34880936ec9.svg)
@@ -34,7 +34,7 @@ The interaction between components will be modeled as sequence diagrams.
 
 The component interfaces will be modeled as component diagram.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/228814752-52c21b7a-3ccc-44da-886c-50454e2e2138.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/229766710-343b3929-2ab3-4e07-adc0-8b456d5b51fd.svg)
 
 # Concrete architecture
 
@@ -468,68 +468,3 @@ Interface to interact with as TraCICommunicator. Pass an object of the configura
 The following diagram shows a rough overview over the interaction between configuration classes (in this example `SpawnerConfiguration` and  functionality classes (in this case the component `Spawner` contains the class). 
 
 ![Initializing component](https://user-images.githubusercontent.com/45163503/228168313-10f6d4f6-f2fb-4b81-b7ed-bfca4afc3145.svg)
-
-## Class Interfaces using Python Protocols
-
-All class interfaces go into `src/interfaces.py`. The file content should look like this:
-
-```python
-from typing import Protocol
-# maybe further imports but only from stdlib or 3rd party libs. For everything else use Protocols from this file
-
-class IClassname1(Protocol):
-
-    def method1(...):  # replace dots with parameters
-        ...  # These dots can stay like this
-
-    def method2(...):
-        ...
-
-class IClassname2(Protocol):
-
-    def methodA(...):
-        ...
-
-    def methodB(...):
-        ...
-
-# And so on...
-```
-
-For all "type"-purposes you can use a Protocol instead of the real class like this:
-
-```python
-from src.interfaces import IClassname1
-
-def print_result(thing: IClassname1):
-    print(thing.method1())
-```
-
-Python's Protocol mechanism works with Duck typing. Therefore if you need **functionality** of the real class you also have to use the real class. For example when instantiating new objects:
-
-```python
-from src.interfaces import IClassname2
-
-# This can of course also be imported
-class Classname2:
-
-    def methodA(...):
-        ...
-
-    def methodB(...):
-        ...
-
-def new_thing_fail() -> IClassname2:  # This type hint is ok
-    return IClassname2()  # But this raises a TypeError because Protocols cannot be instantiated
-
-def new_thing() -> IClassname2:
-    return Classname2()  # This is the right way.
-```
-
-### Docstrings
-To avoid duplication, docstrings will only be inside the real classes. Protocols will not have docstrings.
-
-### Further Reading
-[Building Implicit Interfaces in Python with Protocol Classes](https://andrewbrookins.com/technology/building-implicit-interfaces-in-python-with-protocol-classes/)
-
-[PEP 544 – Protocols: Structural subtyping (static duck typing)](https://peps.python.org/pep-0544/)
