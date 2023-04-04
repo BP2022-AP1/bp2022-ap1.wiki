@@ -30,3 +30,9 @@ class TestClass:
         # db will be recreated here
         assert True
 ```
+
+## test_tables_basic.py
+
+You can reuse the classes `TestCorrectFilledDict` and `TestFailingDict` in `test_tables_basic.py` to test simple object creation, serialization and deserialization of you tables. 
+
+Just your class and invalid dicts to the TestFailingDict class and your class and valid dicts to TestCorrectFilledDict class 😇 We recommend using dict with all fields filled and a dict with only required fields filled in the last class 😄
