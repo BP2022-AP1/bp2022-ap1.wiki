@@ -12,7 +12,6 @@ classDiagram
     Interlocking <--> BP2022APInfrastructureProvider
     RouteController <-- BP2022APInfrastructureProvider
     InfrastructureProvider <|-- BP2022APInfrastructureProvider
-    IInterlocking --> RouteController
     class Interlocking{
         + prepare(yaramo_topoloy)
         + reset()
@@ -34,9 +33,6 @@ classDiagram
     class InterlockingConfiguration{
         + dynamicRouting: Boolean
     }
-    class IInterlocking{
-        + next_tick(tick: int)
-    }
     class RouteController{
         + check_if_new_fahrstrasse_is_needed(train, track_segment_id)
         + check_all_fahrstrassen_for_failures()
@@ -45,7 +41,7 @@ classDiagram
         + get_route(start_track_segment_id, end_track_segment_id)
     }
     class BP2022APInfrastructureProvider{
-        + tds_count_in(train, track_segment_id)
+        + train_drove_on_track(train_id, track_segment_id)
     }
 ```
 
