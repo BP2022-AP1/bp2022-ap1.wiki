@@ -228,7 +228,7 @@ IInterlocking can be used to call next_tick in order for the interlocking contro
 ```mermaid
 classDiagram
     IInterlockingDisruptor --> Route_Controller
-    IInterlocking <|-- Route_Controller
+    IRouteController <|-- Route_Controller
     class IInterlockingDisruptor {
         + insertTrackBroken(track)
     }
