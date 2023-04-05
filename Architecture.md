@@ -306,7 +306,7 @@ classDiagram
         trains: List[ISimulationTrain]
         signals: List[ISimulationSignal]
         switches: List[ISimulationSwitch]
-        edges: List[ISimulationEdge]
+        tracks: List[ISimulationTrack]
         platforms: List[ISimulationPlatform]
         +nextTick(tick: int)
     }
