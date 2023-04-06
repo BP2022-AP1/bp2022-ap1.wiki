@@ -8,7 +8,7 @@ A user is defined by their API key token in the `x-bp2022-ap1-api-key` header.
 
 Get all token if current user is admin.
 
-### `PUT /token`
+### `POST /token`
 
 Create new token with specified permission specified in body if current user is admin.
 
@@ -28,7 +28,7 @@ Routes to create, edit or delete a top simulation configuration instance if curr
 
 Get all simulation configurations connected to a user.
 
-### `PUT /simulation`
+### `POST /simulation`
 
 Create a new simulation. Returns id connected to the simulation to connect components or runs to it.
 
@@ -40,7 +40,7 @@ Get all information about a simulation, including the ids of connected component
 
 Delete a simulation configuration and every connected component and run.
 
-#### `PATCH /simulation/:id`
+#### `PUT /simulation/:id`
 
 Edit the name or description of a simulation configuration.
 
@@ -52,7 +52,7 @@ The following routes should be available for every component. We'll use the `fau
 
 Get all configurations of the fault injection connected to a user and a simulation if wanted.
 
-### `PUT /component/fault-injection`
+### `POST /component/fault-injection`
 
 Create a new instance of the fault injection component. It needs the id of the connected simulation in the body. It returns the id related to the component.
 
@@ -64,7 +64,7 @@ Get all information about a simulation, including connected component and run co
 
 Delete a configuration of a fault injection component instance, including the connection to the simulation.
 
-### `PATCH /component/fault-injection/:id`
+### `PUT /component/fault-injection/:id`
 
 Edit the configuration values of an instance of the fault injection component.
 
@@ -72,13 +72,17 @@ Edit the configuration values of an instance of the fault injection component.
 
 Return the results of the data science component given an id of a completed run. We'll change the name of the component and add query parameters.
 
+### Special for spawner configuration: `/schedule`
+
+Create, delete and update schedules. You can use them in the Spawner Configuration.
+
 ## Simulation run configuration
 
 ### `GET /run?simulation=simulation_id`
 
 Get all simulation runs connected to a user and connected to a simulation configuration if wanted.
 
-### `PUT /run`
+### `POST /run`
 
 Create and starts a new run given a simulation configuration. Returns id connected to the run to collect results later.
 
