@@ -294,31 +294,35 @@ classDiagram
     }
 
     class FaultConfiguration {
+        +start_tick: int
+        +end_tick: int
+        +description: str
 
     }
 
     class PlatformBlockedFaultConfiguration {
-
+        +affected_element_id: str
     }
 
     class ScheduleBlockedFaultConfiguration {
-
+        +affected_element_id: str
     }
 
     class TrainSpeedFaultConfiguration {
-
+        +affected_element_id: str
     }
 
     class TrackSpeedLimitFaultConfiguration {
-
+        +affected_element_id: str
     }
 
     class TrackBlockedFaultConfiguration {
-
+        +affected_element_id: str
     }
 
     class TrainPrioFaultConfiguration {
-
+        +affected_element_id: str
+        +new_prio: int
     }
 
     class SpawnerConfiguration {
