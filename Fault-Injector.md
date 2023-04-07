@@ -41,3 +41,102 @@ The faults are injected by means of Double Dispatch. This avoids the need to use
 }
 ```
 
+## Architecture
+
+Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
+
+```mermaid
+classDiagram
+  Fault <-- FaultInjector
+  Fault <|-- PlatformBlockedFault
+  Fault <|-- TrackBlockedFault
+  Fault <|-- TrackSpeedLimitFault
+  Fault <|-- TrainCancelledFault
+  Fault <|-- TrainPrioFault
+  Fault <|-- TrainSpeedFault
+  Fault <-- FaultConfiguration
+  PlatformBlockedFault <-- PlatformBlockedFaultConfiguration
+  TrackBlockedFault <-- TrackBlockedFaultConfiguration
+  TrackSpeedLimitFault <-- TrackSpeedLimitFaultConfiguration
+  TrainCancelledFault <-- TrainCancelledFaultConfiguration
+  TrainPrioFault <-- TrainPrioFaultConfiguration
+  TrainSpeedFault <-- TrainSpeedFaultConfiguration
+  FaultConfiguration <|-- PlatformBlockedFaultConfiguration
+  FaultConfiguration <|-- TrackBlockedFaultConfiguration
+  FaultConfiguration <|-- TrackSpeedLimitFaultConfiguration
+  FaultConfiguration <|-- TrainCancelledFaultConfiguration
+  FaultConfiguration <|-- TrainPrioFaultConfiguration
+  FaultConfiguration <|-- TrainSpeedFaultConfiguration
+
+
+  class FaultInjector {
+    +faults: list[Fault]
+    +add_fault(Fault)
+    +next_tick(tick)
+  }
+
+  class Fault {
+    +configuration: FaultConfiguration
+    +inject_fault(component)
+    +resolve_fault(component)
+    +next_tick(tick)
+  }
+
+  class PlatformBlockedFault {
+    +configuration: PlatformBlockedFaultConfiguration
+  }
+
+  class TrackBlockedFault {
+    +configuration: TrackBlockedFaultConfiguration
+  }
+
+  class TrackSpeedLimitFault {
+    +configuration: TrackSpeedLimitFaultConfiguration
+  }
+
+  class TrainCancelledFault {
+    +configuration: TrainCancelledFaultConfiguration
+  }
+
+  class TrainPrioFault {
+    +configuration: TrainPrioFaultConfiguration
+  }
+
+  class TrainSpeedFault {
+    +configuration: TrainSpeedFaultConfiguration
+  }
+
+  class FaultConfiguration {
+    +start_tick: IntegerField
+    +end_tick: IntegerField
+    +component: Component
+    +description: TextField
+    
+  }
+
+  class PlatformBlockedFaultConfiguration {
+    +affected_elemnt_id: TextField
+  }
+
+  class TrackBlockedFaultConfiguration {
+    +affected_elemnt_id: TextField
+  }
+
+  class TrackSpeedLimitFaultConfiguration {
+    +affected_elemnt_id: TextField
+  }
+
+  class TrainCancelledFaultConfiguration {
+    +affected_elemnt_id: TextField
+  }
+
+  class TrainPrioFaultConfiguration {
+    +affected_elemnt_id: TextField
+    +new_prio: IntegerField
+  }
+
+  class TrainSpeedFaultConfiguration {
+    +affected_elemnt_id: TextField
+  }
+```
+
