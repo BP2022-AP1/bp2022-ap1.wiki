@@ -111,27 +111,6 @@ Inject faults into the Spawner or Interlocking to test the robustness of the sim
 
 ```mermaid
 classDiagram
-  Fault <-- FaultInjector
-  Fault <|-- PlatformBlockedFault
-  Fault <|-- TrackBlockedFault
-  Fault <|-- TrackSpeedLimitFault
-  Fault <|-- TrainCancelledFault
-  Fault <|-- TrainPrioFault
-  Fault <|-- TrainSpeedFault
-  Fault <-- FaultConfig
-  PlatformBlockedFault <-- PlatformBlockedFaultConfig
-  TrackBlockedFault <-- TrackBlockedFaultConfig
-  TrackSpeedLimitFault <-- TrackSpeedLimitFaultConfig
-  TrainCancelledFault <-- TrainCancelledFaultConfig
-  TrainPrioFault <-- TrainPrioFaultConfig
-  TrainSpeedFault <-- TrainSpeedFaultConfig
-  FaultConfig <|-- PlatformBlockedFaultConfig
-  FaultConfig <|-- TrackBlockedFaultConfig
-  FaultConfig <|-- TrackSpeedLimitFaultConfig
-  FaultConfig <|-- TrainCancelledFaultConfig
-  FaultConfig <|-- TrainPrioFaultConfig
-  FaultConfig <|-- TrainSpeedFaultConfig
-
 
   class FaultInjector {
     +faults: list[Fault]
@@ -139,67 +118,6 @@ classDiagram
     +next_tick(tick)
   }
 
-  class Fault {
-    +config: FaultConfig
-    +inject_fault(component)
-    +resolve_fault(component)
-    +next_tick(tick)
-  }
-
-  class PlatformBlockedFault {
-    +config: PlatformBlockedFaultConfig
-  }
-
-  class TrackBlockedFault {
-    +config: TrackBlockedFaultConfig
-  }
-
-  class TrackSpeedLimitFault {
-    +config: TrackSpeedLimitFaultConfig
-  }
-
-  class TrainCancelledFault {
-    +config: TrainCancelledFaultConfig
-  }
-
-  class TrainPrioFault {
-    +config: TrainPrioFaultConfig
-  }
-
-  class TrainSpeedFault {
-    +config: TrainSpeedFaultConfig
-  }
-
-  class FaultConfig {
-    +config: FaultConfig
-    +inject_fault(component)
-    +resolve_fault(component)
-    +next_tick(tick)
-  }
-
-  class PlatformBlockedFaultConfig {
-    +config: PlatformBlockedFaultConfig
-  }
-
-  class TrackBlockedFaultConfig {
-    +config: TrackBlockedFaultConfig
-  }
-
-  class TrackSpeedLimitFaultConfig {
-    +config: TrackSpeedLimitFaultConfig
-  }
-
-  class TrainCancelledFaultConfig {
-    +config: TrainCancelledFaultConfig
-  }
-
-  class TrainPrioFaultConfig {
-    +config: TrainPrioFaultConfig
-  }
-
-  class TrainSpeedFaultConfig {
-    +config: TrainSpeedFaultConfig
-  }
 ```
 
 ## Spawner
