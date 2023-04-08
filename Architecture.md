@@ -247,7 +247,7 @@ classDiagram
     FaultConfiguration <|-- TrackBlockedFaultConfiguration
     FaultConfiguration <|-- TrainPrioFaultConfiguration
 
-    Token -- SimulationConfiguration
+    Token "1" -- "0..*" SimulationConfiguration
     SimulationConfiguration "1" *-- "1" DataScienceConfiguration
     SimulationConfiguration "1" *-- "0..*" FaultConfiguration
     SimulationConfiguration "1" *-- "1" InterlockingConfiguration
