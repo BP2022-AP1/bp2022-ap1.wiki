@@ -1,25 +1,32 @@
 On this page all available logging functions should be explained and when they need to be used.
 
 ## Train spawn
-This function should be called when a train is beeing spawned. This should include a train identifier.
+
+This function should be called when a train is being spawned. This should include a train identifier.
 
 ## Train removal
-This function should be called when a train is beeing removed. This should include a train identifier.
+
+This function should be called when a train is being removed. This should include a train identifier.
 
 ## Train arrives at station
+
 This function should be called when a train arrives at a station. This should include a train identifier and the station identifier.
 
 ## Train departs from station
-This function should be called when a train departes from a station. This should include a train identifier and the station identifier.
+
+This function should be called when a train departs from a station. This should include a train identifier and the station identifier.
 
 ## Create Fahrstrasse
-This function should be called when a Fahrstrasse is beeing formed. This should include the definition of the Fahrstrasse.
+
+This function should be called when a Fahrstrasse is being formed. This should include the definition of the Fahrstrasse.
 
 ## Remove Fahrstrasse
-This function should be called when a Fahrstrasse is beeing dissolved. This should include the definition of the Fahrstrasse.
+
+This function should be called when a Fahrstrasse is being dissolved. This should include the definition of the Fahrstrasse.
 
 ## Set signal
-This function is beeing called when setting a signal or changing its state. This should include the signal identifier, the state before and the state after the change.
+
+This function is being called when setting a signal or changing its state. This should include the signal identifier, the state before and the state after the change.
 
 ## Fault injection
 
@@ -27,5 +34,6 @@ These functions should be called when injecting a fault into the simulation. Thi
 For each fault type, there exists a seperate function.
 
 ## Fault removal
+
 This function should be called when injecting a platform blocked fault into the simulation. This should reference the fault configuration of the fault.
 For each fault type, there exists a seperate function.
