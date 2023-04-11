@@ -205,8 +205,7 @@ classDiagram
 
     class ISimulationPlatform {
         +edge: ISimulationEdge
-        +station_name: String
-        +platform_number: String
+        +platform_id: String
         +blocked: bool
     }
 
