@@ -50,6 +50,46 @@ classDiagram
     }
 ```
 
+# Relationships between data models
+
+```mermaid
+classDiagram
+    Route --> Signal
+    Signal --> Track
+    Track --> Point
+    class Route{
+        +yaramo_route
+        +id = "route_{yaramo_route.start_signal.name,upper()}-{yaramo_route.end_signal.name,upper()}
+        +start_signal
+        +end_signal
+        +tracks : []
+    }
+    class Signal{
+        +yaramo_signal
+        +state = "halt"/"go"
+        +track
+    }
+    class Track{
+        +yaramo_edge
+        +base_track_id = yaramo_edge.uuid[-5:]
+        +state : dict --> "{self.base_track_id}-{signal_index}" = "free"/"halt"/"go"
+        +signals : []
+        +lengths : dict --> segment_id = segment_length
+        +left_point
+        +right_point
+    }
+    class Point{
+        +yaramo_node
+        +point_id = yaramo_node.uuid[-5:]
+        +head
+        +left
+        +right
+        +is_point
+        +state = "free"/"reserved"
+        +orientation = "undefined"/"left/"right"
+    }
+```
+
 # Domain questions
 
 - How much distance needs to be between two trains?
