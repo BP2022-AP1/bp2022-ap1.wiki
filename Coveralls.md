@@ -11,4 +11,5 @@ In the project view you can view the coverage of every single file and for each 
 ### Local Coverage
 
 Run `poe cov` to display current coverage in terminal.
+
 Run `poe cov-xml` to store coverage report in `coverage.xml`.
