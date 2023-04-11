@@ -127,10 +127,9 @@ Spawns trains and people defined by a schedule, parameters or data from outside.
 ```mermaid
 classDiagram
   class ISpawner {
-    +configuration: SpawnerConfig
-    +schedules: list[Schedule]
-    +add_schedule(schedule: Schedule) -> int
-    +remove_schedule(schedule_id: int)
+    +configuration: SpawnerConfiguration
+    +next_tick(tick: int)
+    +get_schedule(schedule_id: str): Schedule
   }
   class ISpawnerDisruptor {
     +block_schedule(schedule_id: int)
@@ -324,37 +323,28 @@ classDiagram
         +new_prio: int
     }
 
+    class ScheduleConfiguration {
+        +schedule_type: str
+        +strategy_type: str
+        +train_schedule_train_type: str
+        +regular_strategy_start_tick: int
+        +regular_strategy_frequency: int
+    }
+
+    ScheduleConfigurationXSimulationPlatform "1" o-- "1" ScheduleConfiguration
+
+    class ScheduleConfigurationXSimulationPlatform {
+        +index: int
+        +simulation_platform_id: str
+    }
+
+    SpawnerConfiguration "m" o-- "n" ScheduleConfiguration
+
     class SpawnerConfiguration {
 
     }
 
-    class ScheduleStrategy {
-        + should_spawn(tick: int): bool
-    }
-
-    class RegularScheduleStrategy {
-        + start_tick: int
-        + frequency: int
-    }
-
-    ScheduleStrategy <|-- RegularScheduleStrategy
-    Schedule <|-- TrainSchedule
-    Schedule "1" o-- "0..*" ScheduleStrategy    
-
-    class Schedule {
-        + maybe_spawn(tick: int, traci_wrapper: ITraCiWrapper)
-        + block()
-        + unblock()
-    }
-
-    class TrainSchedule {
-        + train_type: str
-    }
-
-    class TrainScheduleXSimulationPlatform {
-        + simulation_platform_id: str
-        + index: int
-    }
+    
 
     class InterlockingConfiguration {
         + dynamicRouting: Boolean
