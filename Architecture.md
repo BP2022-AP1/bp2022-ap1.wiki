@@ -170,7 +170,7 @@ classDiagram
     ISimulationObject <|-- ISimulationPlatform
 
     class ISimulationObject {
-        +traci_id
+        +identifier: str
         +update(updates: dict)
         +add_subscription() -> int
     }
