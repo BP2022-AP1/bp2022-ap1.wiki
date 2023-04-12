@@ -52,7 +52,7 @@ classDiagram
 
 # Relationships between data models
 
-![Data model comparison](https://user-images.githubusercontent.com/50149435/231167776-e9ae667a-b4bf-4018-8c1c-540e23c8bbe0.png)
+![Data models](https://user-images.githubusercontent.com/50149435/231406984-478520fd-1eec-4e1c-8c5c-add160d43a0c.svg)
 
 # Domain questions
 
