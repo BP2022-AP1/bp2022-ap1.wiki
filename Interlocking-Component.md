@@ -54,6 +54,8 @@ classDiagram
 
 ![Data models](https://user-images.githubusercontent.com/50149435/231407719-2237557b-a18a-4b0e-af30-138ee33724f0.svg)
 
+[Link](https://lucid.app/lucidchart/1cc49f9c-e879-4ea5-9c1e-544467fc6c61/edit?viewport_loc=2259%2C86%2C3414%2C1571%2C0_0&invitationId=inv_e71f8ee0-a4ab-4f18-a597-447e79f856c6) to the Lucidchart (view only).
+
 # Domain questions
 
 - How much distance needs to be between two trains?
