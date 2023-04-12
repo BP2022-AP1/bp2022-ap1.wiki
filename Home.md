@@ -46,6 +46,8 @@ Run `poe ci` to run formatting, linting and testing in preparation for a pull re
 
 Run `poe db` to run helper functions for the database. See more about it in [Database Management](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Database-Management)
 
+Run `poe dev` to start the database and run the development server.
+
 ## Dependency groups
 
 ### main
