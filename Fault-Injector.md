@@ -77,6 +77,7 @@ classDiagram
 
   class Fault {
     +configuration: FaultConfiguration
+    +logger: Logger
     +inject_fault(component)
     +resolve_fault(component)
     +next_tick(tick)
@@ -92,6 +93,10 @@ classDiagram
 
   class TrackSpeedLimitFault {
     +configuration: TrackSpeedLimitFaultConfiguration
+    +old_speed_limit: float
+    track: Track
+    wrapper: SimulationObjectUpdatingComponent
+    interlocking: IInterlockingDisruptor
   }
 
   class TrainCancelledFault {
@@ -109,7 +114,6 @@ classDiagram
   class FaultConfiguration {
     +start_tick: IntegerField
     +end_tick: IntegerField
-    +component: Component
     +description: TextField
     
   }
@@ -124,6 +128,7 @@ classDiagram
 
   class TrackSpeedLimitFaultConfiguration {
     +affected_elemnt_id: TextField
+    +new_speed_limit: IntegerField
   }
 
   class TrainCancelledFaultConfiguration {
