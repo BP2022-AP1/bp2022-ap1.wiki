@@ -51,20 +51,20 @@ classDiagram
   Fault <|-- PlatformBlockedFault
   Fault <|-- TrackBlockedFault
   Fault <|-- TrackSpeedLimitFault
-  Fault <|-- TrainCancelledFault
+  Fault <|-- ScheduleBlockedFault
   Fault <|-- TrainPrioFault
   Fault <|-- TrainSpeedFault
   Fault <-- FaultConfiguration
   PlatformBlockedFault <-- PlatformBlockedFaultConfiguration
   TrackBlockedFault <-- TrackBlockedFaultConfiguration
   TrackSpeedLimitFault <-- TrackSpeedLimitFaultConfiguration
-  TrainCancelledFault <-- TrainCancelledFaultConfiguration
+  ScheduleBlockedFault <-- ScheduleBlockedFaultConfiguration
   TrainPrioFault <-- TrainPrioFaultConfiguration
   TrainSpeedFault <-- TrainSpeedFaultConfiguration
   FaultConfiguration <|-- PlatformBlockedFaultConfiguration
   FaultConfiguration <|-- TrackBlockedFaultConfiguration
   FaultConfiguration <|-- TrackSpeedLimitFaultConfiguration
-  FaultConfiguration <|-- TrainCancelledFaultConfiguration
+  FaultConfiguration <|-- ScheduleBlockedFaultConfiguration
   FaultConfiguration <|-- TrainPrioFaultConfiguration
   FaultConfiguration <|-- TrainSpeedFaultConfiguration
 
@@ -99,8 +99,8 @@ classDiagram
     interlocking: IInterlockingDisruptor
   }
 
-  class TrainCancelledFault {
-    +configuration: TrainCancelledFaultConfiguration
+  class ScheduleBlockedFault {
+    +configuration: ScheduleBlockedFaultConfiguration
   }
 
   class TrainPrioFault {
@@ -131,7 +131,7 @@ classDiagram
     +new_speed_limit: IntegerField
   }
 
-  class TrainCancelledFaultConfiguration {
+  class ScheduleBlockedFaultConfiguration {
     +affected_elemnt_id: TextField
   }
 
