@@ -144,4 +144,3 @@ classDiagram
     +affected_elemnt_id: TextField
   }
 ```
-
