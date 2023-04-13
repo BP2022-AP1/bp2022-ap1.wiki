@@ -91,15 +91,28 @@ Writes logs to the database.
 ```mermaid
 classDiagram
   class ILogCreator {
-    +spawn_train(train_id: int)
-    +remove_train(train_id: int)
-    +arrival_train(train_id: int, station_id: int)
-    +departure_train(train_id: int, station_id: int)
-    +create_fahrstrasse(fahrstrasse: any)
-    +remove_fahrstrasse(fahrstrasse: any)
-    +set_signal(signal_id: int, state_before: int, state_after: int)
-    +inject_fault(injection_id: int, fault_type: int, injection_position: any, duration: int)
-    +remove_fault(injection_id: int)
+    +run_id: UUID
+
+    +spawn_train(tick: int, train_id: str)
+    +remove_train(tick: int, train_id: str)
+    +arrival_train(tick: int, train_id: str, station_id: str)
+    +departure_train(tick: int , train_id: str, station_id: str)
+    +create_fahrstrasse(tick: int, fahrstrasse: str)
+    +remove_fahrstrasse(tick: int, fahrstrasse: str)
+    +set_signal(tick: int, signal_id: UUID, state_before: int, state_after: int)
+    +inject_platform_blocked_fault(tick: int, platform_blocked_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str)
+    +inject_track_blocked_fault(tick: int, track_blocked_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str) 
+    +inject_track_speed_limit_fault(tick: int, track_speed_limit_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str)
+    +inject_train_cancelled_fault(tick: int, train_cancelled_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str) 
+    +inject_train_prio_fault(tick: int, train_prio_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str) 
+    +inject_train_speed_fault(tick: int, train_speed_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str)
+    +resolve_platform_blocked_fault(tick: int, platform_blocked_fault_configuration: UUID)
+    +resolve_track_blocked_fault(tick: int, track_blocked_fault_configuration: UUID)
+    +resolve_track_speed_limit_fault(tick: int, track_speed_limit_fault_configuration: UUID)
+    +resolve_train_cancelled_fault(tick: int, train_cancelled_fault_configuration: UUID)
+    +resolve_train_prio_fault(tick: int, train_prio_fault_configuration: UUID)
+    +resolve_train_speed_fault(tick: int, train_speed_fault_configuration: UUID)
+    +remove_fault(tick: int, injection_id: int)
   }
   class ILogCollector {
   }
