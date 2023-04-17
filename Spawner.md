@@ -1,4 +1,4 @@
-## Class Diagram for Spawner, Schedules and SchduleStrategies
+## Class Diagram for Spawner, Schedules and ScheduleStrategies
 
 ```mermaid
 classDiagram
@@ -98,18 +98,77 @@ classDiagram
 
 ## Spawner
 
+The `Spawner` is responsible for spawning trains (and mater maybe persons) into the simulation. It is created from a [`SpawnerConfigruation`](#spawnerconfiguration) and holds a list of [`Schedule`s](#schedule). Every simulation tick the `Spawner`s `next_tick` is called with the current simulation tick as argument. The `Spawner` then iterates through all of its `Schedule`s and calls `maybe_spawn` on it to spawn a train (or person) if applicable.
+
+Also you can block and unblock the `Spawner`s schedules by calling `block_schedule` and `unblock_schedule` respectively and passing the corresponding `schedule_id`. The spawner therefore implements `ISpawnerDisruptor`.
+
 ## Schedule
+
+The `Schedule` tells the `TraCiWrapper` where and when to spawn a train (or person) and what type of train it is. It is created from a [`ScheduleConfiguration`](#scheduleconfiguration) that holds all relevant information. It thereby also creates a [`ScheduleStrategy`](#schedulestrategy) from the same `ScheduleConfiguration`. By calling `maybe_spawn` one instructs the `Schedule` to check whether it should perform a spawn. It therefore checks if it is blocked. If not it will consult its `ScheduleStrategy` to make the final decision and maybe perform the spawn.
+
+By calling `block` or `unblock` you can block or unblock the schedule.
 
 ### TrainSchedule
 
+The `TrainSchedule` inherits from [`Schedule`](#schedule) and is able to spawn trains into the simulation. It holds the `train_type` to spawn and a list of platform ids which determines the route the trains take through the railway network.
+
 ### PersonSchedule
+
+The `PersonSchedule` inherits from [`Schedule`](#schedule) and is should be able to spawn persons into the simulation. This feature is categorized as a **could have** for this project and is likely to be a **won't have**. It is planned to simulate persons that can act as passengers for the trains.
 
 ## ScheduleStrategy
 
+A `ScheduleStrategy` knows at which ticks a train (or person) needs to be spawned. By calling `should_spawn` and passing the current tick as argument, one gets a `bool` answer that determines whether a spawn shuld happen. The `ScheduleStrategy` has the attributes `start_tick` and `end_tick`. It will check if the tick that was asked for is in the range `[start_tick, end_tick]`.
+
 ### RegularScheduleStrategy
+
+The `RegularScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy). It represents a regular (periodical) spawning behavior based on its `frequency`.
 
 ### RandomScheduleStrategy
 
+The `RandomScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy). It represents a random spawning behavior based on a probability. This probability is stored as `trains_per_1000_ticks: float`. A value of `1.0` then means that per `1000` ticks a single spawn will occur on average.
+
+To achieve reproducability the `RandomScheduleStrategy` can also be given a `seed`.
+
 ### DemandScheduleStrategy
 
+The `DemandScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy).
+
+**It is yet to be implemented.**
+
+It is planned to represent spawning behavior based on an external data source such as electrical power consumption. It can then for example be used to model sporadic traffic of coal trains.
+
+## ScheduleConfiguration
+
+A `ScheduleConfiguration` holds all necessary information to construct a [`Schedule`](#schedule) and its corresponding [`ScheduleStrategy`](#schedulestrategy). It inherits from `BaseModel` and is therefore serializable, deserializable and stored in the database. It has the following attributes:
+
+- `schedule_type: str`
+    - This is the type of `Schedule` this configuration represents. It can be one of (`'TrainSchedule'`, `'PersonSchedule'`) if already implemented.
+
+- `strategy_type: str`
+    - This is the type of `ScheduleStrategy` this configuration represents. It can be on of (`'RegularScheduleStrategy'`, `'RandomScheduleStrategy'`, `'DemandScheduleStrategy'`) if already implemented.
+
+- `strategy_start_tick`
+    - The value for the `start_tick` of the `ScheduleStragety`.
+
+- `strategy_end_tick`
+    - The value for the `send_tick` of the `ScheduleStragety`.
+
+- `regular_strategy_frequency`
+    - The value for the `frequency` of the `RegularScheduleStrategy`.
+
+- `random_strategy_trains_per_1000_ticks`
+    - The value for the `trains_per_1000_ticks` of the `RandomScheduleStrategy`.
+
+- `random_strategy_seed`
+    - The value for the `seed` of the `RandomScheduleStrategy`.
+
+Note that one `ScheduleConfuguration` has more attributes than are necessary to construct a single specialized `ScheduleStrategy` because all `ScheduleConfiguration`s are stored in a single table in the database.
+
+Additionally there exists an ordered **m:n**-relation between `ScheduleConfiguration` and platforms inside the simulation. This relation is realized with the `ScheduleConfigurationXSimulationPlatform`. Its `index` attribute is used to realize the order.
+
 ## SpawnerConfiguration
+
+The `SpawnerConfiguration` holds all necessary information for the construction of a [`Spawner`](#spawner). It inherits from `BaseModel` and is therefore serializable, deserializable and stored in the database.
+
+It has no own attributes but is in a **m:n**-relation with `Schedule` which is realized with `SpawnerConfigurationXSchedule`. The `SpawnerConfiguration` is therefore "just" a container for `ScheduleConfiguration`s.
