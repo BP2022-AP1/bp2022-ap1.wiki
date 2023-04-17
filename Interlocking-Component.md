@@ -50,6 +50,28 @@ classDiagram
     }
 ```
 
+# MoSCoW
+
+### Must have:
+
+- [ ] set fahrstrassen when a train enters a new track_segment
+- [ ] set fahrstrassen when when called (for the first fahrstrasse)
+- [ ] routing algorithm that avoids deadlocks
+
+### Should have:
+
+- [ ] make cargo trains have priority over passenger trains
+- [ ] reevaluate routes when a fault gets inserted
+
+### Could have:
+
+- [ ] static routing algorithm, that has good performance through precalculating routes or chashing
+- [ ] consider how to realisticly set fahrstrassen as a human would do it
+
+### Won't have:
+
+- [ ] dynamic routing algorithm, that takes into consideration where other trains are driving and how that may affect travel times along different routes
+
 # Relationships between data models
 
 ![Data models](https://user-images.githubusercontent.com/50149435/231407719-2237557b-a18a-4b0e-af30-138ee33724f0.svg)
