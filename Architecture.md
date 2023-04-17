@@ -100,6 +100,8 @@ classDiagram
     +create_fahrstrasse(tick: int, fahrstrasse: str)
     +remove_fahrstrasse(tick: int, fahrstrasse: str)
     +set_signal(tick: int, signal_id: UUID, state_before: int, state_after: int)
+    +train_enter_block_section(tick: int, train_id: str, block_section_id: str, block_section_length: str)
+    +train_leave_block_section(tick: int, train_id: str, block_section_id: str, block_section_length: str)
     +inject_platform_blocked_fault(tick: int, platform_blocked_fault_configuration: UUID, affected_element: str)
     +inject_track_blocked_fault(tick: int, track_blocked_fault_configuration: UUID, affected_element: str) 
     +inject_track_speed_limit_fault(tick: int, track_speed_limit_fault_configuration: UUID, affected_element: str, value_before: str, value_after: str)
