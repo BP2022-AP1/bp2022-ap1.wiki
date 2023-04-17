@@ -260,6 +260,18 @@ classDiagram
     FaultConfiguration <|-- TrackBlockedFaultConfiguration
     FaultConfiguration <|-- TrainPrioFaultConfiguration
 
+    LogEntry <|-- TrainSpawnLogEntry
+    LogEntry <|-- TrainRemoveLogEntry
+    LogEntry <|-- TrainArrivalLogEntry
+    LogEntry <|-- TrainDepartureLogEntry
+    LogEntry <|-- CreateFahrstrasseLogEntry
+    LogEntry <|-- RemoveFahrstrasseLogEntry
+    LogEntry <|-- SetSignalLogEntry
+    LogEntry <|-- TrainEnterBlockSectionLogEntry
+    LogEntry <|-- TrainLeaveBlockSectionLogEntry
+    LogEntry <|-- InjectFaultLogEntry
+    LogEntry <|-- ResolveFaultLogEntry
+
     Token "1" -- "0..*" SimulationConfiguration
     SimulationConfiguration "1" *-- "1" DataScienceConfiguration
     SimulationConfiguration "1" *-- "0..*" FaultConfiguration
@@ -278,6 +290,13 @@ classDiagram
     TrackSpeedLimitFaultConfiguration "0..*" -- "1" Track
     PlatformBlockedFaultConfiguration "0..*" -- "1" Platform
 
+    InjectFaultLogEntry "0..*" o-- "0..1" PlatformBlockedFaultConfiguration
+    InjectFaultLogEntry "0..*" o-- "0..1" TrackBlockedFaultConfiguration
+    InjectFaultLogEntry "0..*" o-- "0..1" TrackSpeedLimitFaultConfiguration
+    InjectFaultLogEntry "0..*" o-- "0..1" ScheduleBlockedFaultConfiguration
+    InjectFaultLogEntry "0..*" o-- "0..1" TrainPrioFaultConfiguration
+    InjectFaultLogEntry "0..*" o-- "0..1" TrainSpeedFaultConfiguration
+
     class SimulationConfiguration {
         + id: UUID
         + description: String
@@ -295,6 +314,62 @@ classDiagram
     }
 
     class LogEntry {
+        + timestamp: DateTime
+        + tick: int
+        + message: str
+    }
+
+    class TrainSpawnLogEntry {
+        + train_id: str
+    }
+
+    class TrainRemoveLogEntry {
+        + train_id: str
+    }
+
+    class TrainArrivalLogEntry {
+        + train_id: str
+        + station_id: str
+    }
+
+    class TrainDepartureLogEntry {
+        + train_id: str
+        + station_id: str
+    }
+
+    class CreateFahrstrasseLogEntry {
+        + fahrstrasse: str
+    }
+
+    class RemoveFahrstrasseLogEntry {
+        + fahrstrasse: str
+    }
+
+    class SetSignalLogEntry {
+        + signal_id: str
+        + state_before: int
+        + state_after: int
+    }
+
+    class TrainEnterBlockSectionLogEntry {
+        + train_id: str
+        + block_section_id: str
+        + block_section_length: float
+    }
+
+    class TrainLeaveBlockSectionLogEntry {
+        + train_id: str
+        + block_section_id: str
+        + block_section_length: float
+    }
+
+    class InjectFaultLogEntry {
+        + affected_element: str
+        + value_before: str
+        + value_after: str
+    }
+
+    class ResolveFaultLogEntry {
 
     }
 
