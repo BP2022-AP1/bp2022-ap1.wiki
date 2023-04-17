@@ -21,7 +21,6 @@ classDiagram
         +schedule_configuration_id: uuid
         +spawner_configuration_id: uuid
     }
-![image](https://user-images.githubusercontent.com/62649536/232507376-a0945c1a-9fd1-4606-84d5-af0ea56d8938.png)
 
     class Component {
         <<abstract>>
