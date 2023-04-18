@@ -1,14 +1,11 @@
 # Architecture
 
-I am unsure, if IInterlocking is needed, as the interlocking Component does not need to be ticked from outside, but can instead be called whenever a train enters a track_segment through the BP2022APInfrastructureProvider.
-
 ```mermaid
 classDiagram
     IInterlockingDisruptor --> RouteController
     RouteController --> Router
     RouteController --> InterlockingConfiguration
     RouteController --> Interlocking
-    RouteController --> ISimulationTrain
     Interlocking <--> BP2022APInfrastructureProvider
     RouteController <-- BP2022APInfrastructureProvider
     InfrastructureProvider <|-- BP2022APInfrastructureProvider
@@ -29,7 +26,8 @@ classDiagram
     }
     class InterlockingConfiguration{
         + dynamicRouting: Boolean
-    }class IInterlockingDisruptor {
+    }
+    class IInterlockingDisruptor {
         + insert_track_blocked(track: Track)
         + insert_track_unblocked(track: Track)
         + insert_platform_blocked(platform: Platform)
@@ -38,7 +36,7 @@ classDiagram
         + insert_train_max_speed_changed(train: Train)
         + insert_train_priority_changed(train: Train)
     }
-    class Route_Controller{
+    class RouteController{
         + start_interlocking()
         + set_spawn_route(platforms: list(Platform) -> str
         + update_fahrstrasse(train: Train, track: Track)
