@@ -5,7 +5,6 @@ I am unsure, if IInterlocking is needed, as the interlocking Component does not 
 ```mermaid
 classDiagram
     IInterlockingDisruptor --> RouteController
-    IRouteController <|-- RouteController
     RouteController --> Router
     RouteController --> InterlockingConfiguration
     RouteController --> Interlocking
@@ -28,19 +27,22 @@ classDiagram
         + set_tds_count_out_callback(tds_count_out_callback)
         + tds_count_out(track_segment_id)
     }
-    class IInterlockingDisruptor {
-        + insertTrackBroken(track)
-    }
-    class IRouteController{
-        + set_spawn_route(train)
-        + start_interlocking()
-    }
     class InterlockingConfiguration{
         + dynamicRouting: Boolean
+    }class IInterlockingDisruptor {
+        + insert_track_blocked(track: Track)
+        + insert_track_unblocked(track: Track)
+        + insert_platform_blocked(platform: Platform)
+        + insert_platform_unblocked(platform: Platform)
+        + insert_track_speed_limit_changed(track: Track)
+        + insert_train_max_speed_changed(train: Train)
+        + insert_train_priority_changed(train: Train)
     }
-    class RouteController{
-        + check_if_new_fahrstrasse_is_needed(train, track_segment_id)
-        + check_all_fahrstrassen_for_failures()
+    class Route_Controller{
+        + start_interlocking()
+        + set_spawn_route(platforms: list(Platform) -> str
+        + update_fahrstrasse(train: Train, track: Track)
+        + maybe_update_fahrstrasse(train: Train, track: Track)
     }
     class Router{
         + get_route(start_track_segment_id, end_track_segment_id)
