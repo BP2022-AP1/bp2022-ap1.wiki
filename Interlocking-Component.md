@@ -55,7 +55,8 @@ classDiagram
 ### Must have:
 
 - [ ] set fahrstrassen when a train enters a new track_segment
-- [ ] set fahrstrassen when when called (for the first fahrstrasse)
+- [ ] set fahrstrassen when called (for the first fahrstrasse)
+- [ ] set fahrstrassen according to schedule (route correctly)
 - [ ] routing algorithm that avoids deadlocks
 
 ### Should have:
@@ -65,8 +66,8 @@ classDiagram
 
 ### Could have:
 
-- [ ] static routing algorithm, that has good performance through precalculating routes or chashing
-- [ ] consider how to realisticly set fahrstrassen as a human would do it
+- [ ] static routing algorithm, that has good performance through precalculating routes or caching
+- [ ] consider how to realistically set fahrstrassen as a human would do it
 
 ### Won't have:
 
