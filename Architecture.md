@@ -185,8 +185,11 @@ classDiagram
 
     class ISimulationObject {
         +identifier: str
+        +updater: ISimulationObjectUpdater
         +update(updates: dict)
         +add_subscription() -> int
+        +from_simulation(simulation_object, updater: ISimulationObjectUpdater) -> ISimulationObject
+        +add_simulation_connections()
     }
 
     class ISimulationTrain {
