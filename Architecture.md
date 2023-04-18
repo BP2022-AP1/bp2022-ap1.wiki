@@ -160,13 +160,20 @@ IInterlocking can be used to call next_tick in order for the interlocking contro
 ```mermaid
 classDiagram
     IInterlockingDisruptor --> Route_Controller
-    IRouteController <|-- Route_Controller
     class IInterlockingDisruptor {
-        + insertTrackBroken(track)
+        + insert_track_blocked(track: Track)
+        + insert_track_unblocked(track: Track)
+        + insert_platform_blocked(platform: Platform)
+        + insert_platform_unblocked(platform: Platform)
+        + insert_track_speed_limit_changed(track: Track)
+        + insert_train_max_speed_changed(train: Train)
+        + insert_train_priority_changed(train: Train)
     }
-    class IRouteController{
-        + set_spawn_route(train)
+    class Route_Controller{
         + start_interlocking()
+        + set_spawn_route(platforms: list(Platform) -> str
+        + update_fahrstrasse(train: Train, track: Track)
+        + maybe_update_fahrstrasse(train: Train, track: Track)
     }
 ```
 
