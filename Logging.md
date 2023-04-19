@@ -1,5 +1,7 @@
 On this page all available logging functions should be explained and when they need to be used.
 
+# Log Creator
+
 ## Train spawn
 
 This function should be called when a train is being spawned. This should include a train identifier.
@@ -37,3 +39,23 @@ For each fault type, there exists a seperate function.
 
 This function should be called when injecting a platform blocked fault into the simulation. This should reference the fault configuration of the fault.
 For each fault type, there exists a seperate function.
+
+# Log Collector
+
+Here are all functions listet, that can may be used by the DataScience component.
+
+## `get_departures_arrivals_of_train(run_id, train_id)`
+
+Returns a DataFrame containing all departures and arrivals of the given train in the given run.
+
+## `get_departures_arrivals_all_trains(run_id)`
+
+Returns a DataFrame containing all departures and arrivals of all trains in the given run.
+
+## `get_block_section_times_of_train(run_id, train_id)`
+
+Returns a DataFrame containing all block section times of the given train in the given run.
+
+## `get_block_section_times_all_trains(run_id)`
+
+Returns a DataFrame containing all block section times of all trains in the given run.
