@@ -116,7 +116,16 @@ classDiagram
     +resolve_train_speed_fault(tick: int, train_speed_fault_configuration: UUID)
     +remove_fault(tick: int, injection_id: int)
   }
+
   class ILogCollector {
+    -get_trains_departure_arrivals(run_id)
+    -get_departures_of_train(run_id, train_id)
+    -get_arrivals_of_train(run_id, train_id)
+    +get_departures_arrivals_of_train(run_id, train_id)
+    +get_departures_arrivals_all_trains(run_id)
+    -get_trains_block_section(run_id)
+    +get_block_section_times_of_train(run_id, train_id)
+     +get_block_section_times_all_trains(run_id)
   }
 ```
 
