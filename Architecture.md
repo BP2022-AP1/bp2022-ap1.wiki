@@ -125,7 +125,7 @@ classDiagram
     +get_departures_arrivals_all_trains(run_id)
     -get_trains_block_section(run_id)
     +get_block_section_times_of_train(run_id, train_id)
-     +get_block_section_times_all_trains(run_id)
+    +get_block_section_times_all_trains(run_id)
   }
 ```
 
