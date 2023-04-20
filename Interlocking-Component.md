@@ -38,8 +38,11 @@ classDiagram
     }
     class RouteController{
         + set_spawn_route(start_track: Track, end_track: Track) -> str
-        + update_fahrstrasse(train: Train, track: Track)
         + maybe_update_fahrstrasse(train: Train, track: Track)
+        + update_fahrstrasse(train: Train, track: Track)
+        - free_route(track: Track)
+        - get_interlocking_route_for_track(track: Track) -> Route
+        + check_all_fahrstrassen_for_failures()
     }
     class Router{
         + get_route(start_track_segment_id, end_track_segment_id)
