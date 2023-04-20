@@ -40,10 +40,6 @@ Get all information about a simulation, including the ids of connected component
 
 Delete a simulation configuration and every connected component and run.
 
-#### `PUT /simulation/:id`
-
-Edit the name or description of a simulation configuration.
-
 ### Component configuration
 
 The following routes should be available for every component. We'll use the `fault-injection` for now.
@@ -63,10 +59,6 @@ Get all information about a simulation, including connected component and run co
 ### `DELETE /component/fault-injection/:id`
 
 Delete a configuration of a fault injection component instance, including the connection to the simulation.
-
-### `PUT /component/fault-injection/:id`
-
-Edit the configuration values of an instance of the fault injection component.
 
 ### Special for data science component: `GET /component/data-science/:id/result?run=run_id`
 
