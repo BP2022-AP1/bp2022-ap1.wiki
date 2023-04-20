@@ -37,7 +37,6 @@ classDiagram
         + insert_train_priority_changed(train: Train)
     }
     class RouteController{
-        + start_interlocking()
         + set_spawn_route(start_track: Track, end_track: Track) -> str
         + update_fahrstrasse(train: Train, track: Track)
         + maybe_update_fahrstrasse(train: Train, track: Track)
