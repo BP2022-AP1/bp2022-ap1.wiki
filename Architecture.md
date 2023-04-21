@@ -288,15 +288,12 @@ classDiagram
     LogEntry <|-- ResolveFaultLogEntry
 
     Token "1" -- "0..*" SimulationConfiguration
-    SimulationConfiguration "1" *-- "1" DataScienceConfiguration
-    SimulationConfiguration "1" *-- "0..*" FaultConfiguration
-    SimulationConfiguration "1" *-- "1" InterlockingConfiguration
-    SimulationConfiguration "1" *-- "1" SpawnerConfiguration
+    SimulationConfiguration "0..*" *-- "0..*" FaultConfiguration
+    SimulationConfiguration "0..*" *-- "1" InterlockingConfiguration
+    SimulationConfiguration "0..*" *-- "1" SpawnerConfiguration
 
     SimulationConfiguration "1" -- "0..*" Run
     Run "1" o-- "0..*" LogEntry
-    DataScienceConfiguration "1" -- "?" DataScienceResult
-    DataScienceResult "?" -- "1" Run
 
     SpawnerConfiguration "0..*" -- "0..*" Schedule
     ScheduleBlockedFaultConfiguration "0..*" -- "1" Schedule
@@ -388,14 +385,6 @@ classDiagram
 
     }
 
-    class DataScienceConfiguration {
-
-    }
-
-    class DataScienceResult {
-
-    }
-
     class FaultConfiguration {
         +start_tick: int
         +end_tick: int
@@ -448,8 +437,6 @@ classDiagram
     class SpawnerConfiguration {
 
     }
-
-    
 
     class InterlockingConfiguration {
         + dynamicRouting: Boolean
