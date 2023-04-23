@@ -50,6 +50,9 @@ classDiagram
         +regular_strategy_frequency: int
         +random_strategy_trains_per_1000_ticks: float
         +random_strategy_seed: int
+        +demand_strategy_power_station: str
+        +demand_strategy_scaling_factor: float
+        +demand_strategy_start_datetime: datetime
     }
     BaseModel <|-- ScheduleConfigurationXSimulationPlatform
     ScheduleConfiguration <-- ScheduleConfigurationXSimulationPlatform : has
@@ -93,6 +96,41 @@ classDiagram
     ScheduleStrategy <|-- RandomScheduleStrategy
     class RandomScheduleStrategy {
         +trains_per_1000_ticks: float
+    }
+
+    ScheduleStrategy <|-- DemandScheduleStrategy
+    class DemandScheduleStrategy {
+        +power_station: str
+        +scaling_factor: float
+        +start_datetime: datetime   
+    }
+
+    BaseModel <|-- SmardApiIndex
+    class SmardApiIndex {
+        +timestamp: datetime
+    }
+
+    BaseModel <|-- SmardApiEntry
+    SmardApiEntry "" *-- "1" SmardApiIndex : index
+    class SmardApiEntry {
+        +timestamp: datetime
+        +value: float
+    }
+
+    class SmardDataAvailability {
+        +available: bool
+        +interval_altered: bool
+        +start: datetime
+        +end: datetime
+        +none(): SmardDataAvailability
+    }
+
+    SmardApi <-- DemandScheduleStrategy : uses
+    SmardDataAvailability <-- SmardApi : returns
+    SmardApiEntry <-- SmardApi : returns
+    class SmardApi {
+        +data_availability(start: datetime, end: datetime): SmardDataAvailability
+        +get_data(start: datetime, end: datetime): list[SmardApiEntry]
     }
 ```
 
