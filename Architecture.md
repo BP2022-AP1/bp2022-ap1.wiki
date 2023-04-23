@@ -420,9 +420,15 @@ classDiagram
     class ScheduleConfiguration {
         +schedule_type: str
         +strategy_type: str
+        +strategy_start_tick: int
+        +startegy_end_tick
         +train_schedule_train_type: str
-        +regular_strategy_start_tick: int
         +regular_strategy_frequency: int
+        +random_strategy_trains_per_1000_ticks: float
+        +random_strategy_seed: int
+        +demand_strategy_power_station: str
+        +demand_strategy_scaling_factor: float
+        +demand_strategy_start_datetime: datetime
     }
 
     ScheduleConfigurationXSimulationPlatform "1" o-- "1" ScheduleConfiguration
@@ -437,6 +443,17 @@ classDiagram
     class SpawnerConfiguration {
 
     }
+
+    class SmardApiIndex {
+        timestamp: datetime
+    }
+
+    class SmardApiEntry {
+        timestamp: datetime
+        value: float
+    }
+
+    SmardApiEntry "" *-- "1" SmardApiIndex : index
 
     class InterlockingConfiguration {
         + dynamicRouting: Boolean
