@@ -170,11 +170,9 @@ To achieve reproducability the `RandomScheduleStrategy` can also be given a `see
 
 ### DemandScheduleStrategy
 
-The `DemandScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy).
+The `DemandScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy). Given a `power_station` and a `start_datetime` it can spawn trains based on an estimated coal consumption for this plant based on historical data of electricity production from coal. For further information see [Coal Consumption](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Coal-Consumption).
 
-**It is yet to be implemented.**
-
-It is planned to represent spawning behavior based on an external data source such as electrical power consumption. It can then for example be used to model sporadic traffic of coal trains.
+The coal consumption can be scaled with the `scaling_factor`.ssssssssssssssssssssssssssssssssssssssssss
 
 ## ScheduleConfiguration
 
