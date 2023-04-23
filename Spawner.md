@@ -172,7 +172,7 @@ To achieve reproducability the `RandomScheduleStrategy` can also be given a `see
 
 The `DemandScheduleStrategy` is a specialization of the [`ScheduleStrategy`](#schedulestrategy). Given a `power_station` and a `start_datetime` it can spawn trains based on an estimated coal consumption for this plant based on historical data of electricity production from coal. For further information see [Coal Consumption](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Coal-Consumption).
 
-The coal consumption can be scaled with the `scaling_factor`.ssssssssssssssssssssssssssssssssssssssssss
+The coal consumption can be scaled with the `scaling_factor`.
 
 ## ScheduleConfiguration
 
@@ -198,6 +198,15 @@ A `ScheduleConfiguration` holds all necessary information to construct a [`Sched
 
 - `random_strategy_seed`
     - The value for the `seed` of the `RandomScheduleStrategy`.
+
+- `demand_strategy_power_station`
+    - The name of the power station to calculate the coal consumption for from which the amount of trains to spawn is determined. It is one of `["jaenschwalde", "boxberg", "schwarze_pumpe"]`.
+
+- `demand_strategy_start_datetime`
+    - The Datetime the historical electricity production data, on which the coal consumption calculation is based, should start.
+
+- `demand_strategy_scaling_factor`
+    - A factor the calculated coal consumption is multiplied by before the amount of trains to spawn is determined.
 
 Note that one `ScheduleConfuguration` has more attributes than are necessary to construct a single specialized `ScheduleStrategy` because all `ScheduleConfiguration`s are stored in a single table in the database.
 
