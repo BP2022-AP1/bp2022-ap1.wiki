@@ -62,4 +62,7 @@ This mass of coal can be scaled to simulate power plant on half its capacity for
 ## Determining when to spawn a train
 
 **Assumption:** One coal train can hold 528 tons of coal.
+
 I don't know how reliable the [source](https://youtu.be/sJYPPdm-HdE?t=39) for this is. According to the source an empty waggon weighs 40 tons and a filled one 73 tons. This results in 33 tons of coal content. One train has 16 waggons. Therefore one train can carry 528 tons of coal.
+
+The needed coal is integrated over time. Whenever the mass of this coal reaches 528 tons a train is spawned and the integrated mass is reduced by 528 tons.
