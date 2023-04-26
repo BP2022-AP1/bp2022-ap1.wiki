@@ -65,3 +65,8 @@ A main dependency has a direct impact to the product and user.
 ### dev
 
 A dev dependency doesn't directly impact the product, e.g., linting or command definition.
+
+## Ports
+
+If you run `poe prod`, you can access the endpoint at port 8090.
+If you run `poe dev`, you can access the endpoint at port 5010.
