@@ -1,1 +1,73 @@
-# TODO
+In the Dashboard all relevant simulation results will be displayed. To get a better overview of all the results Grafana is seperated into three dashboards. In the first one all information about one run can be viewed, in the second one all information about all runs of a config will be displayed, and in the third dashboard you are able to see a comparison of multiple configurations.
+
+## Run based Dashboard
+
+### Time
+
+#### Verkehrsleistung akkumuliert
+
+Shows the accumulated Verkehrsleistung over a period of time with all injected faults.
+
+#### Verkehrsleistung momentan
+
+Shows the Verkehrsleistung over a period of time for the last 60 seconds with all injected faults.
+
+### Scalar
+
+#### Verkehrsmenge
+
+Shows the Verkehrsmenge for the entire run.
+
+#### Verkehrsleistung
+
+Shows the Verkehrsleistung for the entire run.
+
+## Config Based Dashboard
+
+### Time
+
+#### Verkehrsleistung
+
+Shows the average Verkehrsleistung for all runs of the config for a period of time.
+
+### Scalar
+
+#### Average Arrival & Departure Window Sizes
+
+Shows the average Arrival & Departure Window Sizes for the entire simulation.
+
+#### Arrival Time Window
+
+Shows the arrival time windows for all station and trains.
+
+#### Departure Time Window
+
+Shows the departure time windows for all station and trains.
+
+#### Verkehrsleistung Zugkilometer pro Stunde
+
+Shows the distribution of Verkehrsleistung of each run in a histogram.
+
+#### Verkehrsmenge Zugkilometer
+
+Shows the distribution of Verkehrsmenge of each run in a histogram.
+
+## Multi Config Based Dashboard
+
+### Scalar
+
+#### Arrival Time Windows
+
+Compares the arrival time windows of runs of multiple configurations.
+
+#### Departure Time Windows
+
+Compares the departure time windows of runs of multiple configurations.
+
+#### Verkehrsmenge
+
+Compares the Verkehrsmenge of runs of multiple configurations.
+
+#### Verkehrsleistung
+
+Compares the Verkehrsleistung of runs of multiple configurations.
