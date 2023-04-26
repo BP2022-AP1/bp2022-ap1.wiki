@@ -143,7 +143,7 @@ Also you can block and unblock the `Spawner`s schedules by calling `block_schedu
 
 ## Schedule
 
-The `Schedule` tells the `TraCiWrapper` where and when to spawn a train (or person) and what type of train it is. It is created from a [`ScheduleConfiguration`](#scheduleconfiguration) that holds all relevant information. It thereby also creates a [`ScheduleStrategy`](#schedulestrategy) from the same `ScheduleConfiguration`. By calling `maybe_spawn` one instructs the `Schedule` to check whether it should perform a spawn. It therefore checks if it is blocked. If not it will consult its `ScheduleStrategy` to make the final decision and maybe perform the spawn.
+The `Schedule` tells the `SPawmer` where and when to spawn a train (or person) and what type of train it is. It is created from a [`ScheduleConfiguration`](#scheduleconfiguration) that holds all relevant information. It thereby also creates a [`ScheduleStrategy`](#schedulestrategy) from the same `ScheduleConfiguration`. By calling `maybe_spawn` one instructs the `Schedule` to check whether it should perform a spawn. It therefore checks if it is blocked. If not it will consult its `ScheduleStrategy` to make the final decision and maybe perform the spawn. If the `ScheduleStrategy` decided to spawn, the `Schedule` will push the current tick to a stack. Either way it will then check if something lies on the stack. If so will try to spawn it and pop it if successful. 
 
 By calling `block` or `unblock` you can block or unblock the schedule.
 
