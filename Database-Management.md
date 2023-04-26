@@ -1,14 +1,11 @@
 By running `bin/db` you can manage the `dev` database and the `test` database.
 
 ## Running
-Both databases run inside a docker container. Therefore, you have to be part of the `docker` group on linux os. To start one of these containers run `poe db run dev` for the `dev` database or `poe db run test` for the `test` database. The latter should not be necessary because executing `poe test` will automatically run the `test` database, drop and recreate all its tables, run the tests and then stop the database container again. 
+Both databases run inside a docker container. Therefore, you have to be part of the `docker` group on linux os. To start one of these containers run `docker compose up postgresql` for the `dev` database or `docker compose up postgresql-test` for the `test` database. The latter should not be necessary because executing `poe test` will automatically run the `test` database, drop and recreate all its tables, run the tests and then stop the database container again. 
 
-Both databases will be available at localhost:5432.
+The dev databases will be available at localhost:5432 and test at localhost:5430.
 
-ATTENTION: Only one database can run at the same time. Therefore the `dev` database have to be stopped before running tests!
-
-## Stopping
-You can stop the `dev` database by running `poe db stop dev` and the `test` database by running `poe db stop test`. Again, the latter should not be necessary.
+You can interact with the database content with the `poe db` and `poe db-test` command. The next paragraphs will discuss some commands with `poe db`.
 
 ## Creation
 If you have started a database for the first time, you need to create its tables. By running `poe db create` the tables of the currently running database will be created.
