@@ -35,8 +35,9 @@ classDiagram
         +unblock_schedule(schedule_id: uuid)
     }
     ISpawnerDisruptor <|-- Spawner : implements
+    Spawner "" *-- "n" SpawnerConfiguration : configuration
     class Spawner {
-        +traci_wrapper: ITraCiWrapper
+        +train_spawner: TrainSpawner
         +get_schedule(schedule_id: uuid) -> Schedule
     }
 
