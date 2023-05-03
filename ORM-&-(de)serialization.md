@@ -26,6 +26,8 @@ classDiagram
 ```
 `BaseModel` inherits from `peewee.Model` which provides the ORM functionality (e.g. `save`). `created_at` is automatically set at object creation. `updated_at` is automatically set whenever `save` or `create` are called.
 
+If you want to use the BaseMmodel with serialization and deserialization functionality from marshmallow, use the SerializableBaseModel. This is mostly important for the REST API component.
+
 
 
 
