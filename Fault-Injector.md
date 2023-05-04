@@ -25,21 +25,21 @@
 ## Different fault types
 The faults are injected by means of Double Dispatch. This avoids the need to use a few fault types that require common attributes.
 
-[comment]## JSON schema for the input of fault types
-[comment]```JSON
-[comment]{
-[comment]    "faultID": "integer"
-[comment]    "startTick": "integer"
-[comment]    "endTick": "integer"
-[comment]    "affectedElementID": "integer"
-[comment]    "description": "string"
-[comment]    "typeSpecific": {
-[comment]        "specific1": "specifcType1"
-[comment]        "specific2": "specifcType2"
-[comment]        ...
-[comment]    }
-[comment]}
-[comment]```
+[comment]:## JSON schema for the input of fault types
+[comment]:```JSON
+[comment]:{
+[comment]:    "faultID": "integer"
+[comment]:    "startTick": "integer"
+[comment]:    "endTick": "integer"
+[comment]:    "affectedElementID": "integer"
+[comment]:    "description": "string"
+[comment]:    "typeSpecific": {
+[comment]:        "specific1": "specifcType1"
+[comment]:        "specific2": "specifcType2"
+[comment]:        ...
+[comment]:    }
+[comment]:}
+[comment]:```
 
 ## Architecture
 
