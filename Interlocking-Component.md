@@ -6,9 +6,9 @@ classDiagram
     RouteController --> Router
     RouteController --> InterlockingConfiguration
     RouteController --> Interlocking
-    Interlocking <--> BP2022APInfrastructureProvider
-    RouteController <-- BP2022APInfrastructureProvider
-    InfrastructureProvider <|-- BP2022APInfrastructureProvider
+    Interlocking <--> SumoInfrastructureProvider
+    RouteController <-- SumoInfrastructureProvider
+    InfrastructureProvider <|-- SumoInfrastructureProvider
     class Interlocking{
         + prepare(yaramo_topoloy)
         + reset()
