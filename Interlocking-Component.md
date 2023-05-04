@@ -16,14 +16,6 @@ classDiagram
         + set_route(yaramo_route)
         + free_route(yaramo_route)
     }
-    class InfrastructureProvider{
-        + turn_point(yaramo_point, target_orientation)
-        + set_signal_state(yaramo_signal, target_state)
-        + set_tds_count_in_callback(tds_count_in_callback)
-        + tds_count_in(track_segment_id)
-        + set_tds_count_out_callback(tds_count_out_callback)
-        + tds_count_out(track_segment_id)
-    }
     class InterlockingConfiguration{
         + dynamicRouting: Boolean
     }
@@ -48,8 +40,19 @@ classDiagram
     class Router{
         + get_route(start_track_segment_id, end_track_segment_id)
     }
-    class BP2022APInfrastructureProvider{
-        + train_drove_on_track(train_id, track_segment_id)
+    class InfrastructureProvider{
+        + turn_point(yaramo_point, target_orientation)
+        + set_signal_state(yaramo_signal, target_state)
+        + set_tds_count_in_callback(tds_count_in_callback)
+        + tds_count_in(track_segment_id)
+        + set_tds_count_out_callback(tds_count_out_callback)
+        + tds_count_out(track_segment_id)
+    }
+    class SumoInfrastructureProvider{
+        + turn_point(yaramo_point, target_orientation)
+        + set_signal_state(yaramo_signal, target_state)
+        + train_drove_onto_track(train: Train, edge: Edge)
+        + train_drove_off_track(edge: Edge):
     }
 ```
 
