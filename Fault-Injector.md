@@ -76,39 +76,48 @@ classDiagram
   }
 
   class Fault {
+    +injected: bool
     +configuration: FaultConfiguration
     +logger: Logger
+    +simulation_object_updater: SimulationObjectUpdatingComponent
+    interlocking: IInterlockingDisruptor
+    strategy: FaultStrategy
     +inject_fault(component)
     +resolve_fault(component)
     +next_tick(tick)
   }
 
   class PlatformBlockedFault {
+    +platform: Platform
     +configuration: PlatformBlockedFaultConfiguration
   }
 
   class TrackBlockedFault {
     +configuration: TrackBlockedFaultConfiguration
+    +track: Track
   }
 
   class TrackSpeedLimitFault {
     +configuration: TrackSpeedLimitFaultConfiguration
     +old_speed_limit: float
     track: Track
-    wrapper: SimulationObjectUpdatingComponent
-    interlocking: IInterlockingDisruptor
   }
 
   class ScheduleBlockedFault {
     +configuration: ScheduleBlockedFaultConfiguration
+    +spawner: Spawner
   }
 
   class TrainPrioFault {
     +configuration: TrainPrioFaultConfiguration
+    +old_prio: int
+    +train: Train
   }
 
   class TrainSpeedFault {
     +configuration: TrainSpeedFaultConfiguration
+    +old_speed: float
+    +train: Train
   }
 
   class FaultConfiguration {
