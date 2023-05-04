@@ -44,7 +44,6 @@ The faults are injected by means of Double Dispatch. This avoids the need to use
 ## Architecture
 
 Inject faults into the Spawner or Interlocking to test the robustness of the simulation.
-
 ```mermaid
 classDiagram
   Fault <-- FaultInjector
@@ -139,6 +138,9 @@ classDiagram
   class FaultConfiguration {
     +start_tick: IntegerField
     +end_tick: IntegerField
+    +inject_probability = FloatField
+    +resolve_probability = FloatField
+    +strategy = TextField
     +description: TextField
     
   }
@@ -167,5 +169,6 @@ classDiagram
 
   class TrainSpeedFaultConfiguration {
     +affected_elemnt_id: TextField
+    +new_speed = FloatField
   }
 ```
