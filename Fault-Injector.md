@@ -67,6 +67,9 @@ classDiagram
   FaultConfiguration <|-- ScheduleBlockedFaultConfiguration
   FaultConfiguration <|-- TrainPrioFaultConfiguration
   FaultConfiguration <|-- TrainSpeedFaultConfiguration
+  FaultStrategy <|-- RegularFaultStrategy
+  FaultStrategy <|-- RandomFaultStrategy
+  FaultStrategy <-- Fault
 
 
   class FaultInjector {
@@ -75,13 +78,26 @@ classDiagram
     +next_tick(tick)
   }
 
+  class FaultStrategy {
+    +should_inject(tick, configuration, injected)
+    +should_resolve(tick, configuration, injected)
+  }
+
+  class RegularFaultStrategy {
+
+  }
+
+  class RandomFaultStrategy {
+
+  }
+
   class Fault {
     +injected: bool
     +configuration: FaultConfiguration
     +logger: Logger
     +simulation_object_updater: SimulationObjectUpdatingComponent
-    interlocking: IInterlockingDisruptor
-    strategy: FaultStrategy
+    +interlocking: IInterlockingDisruptor
+    +strategy: FaultStrategy
     +inject_fault(component)
     +resolve_fault(component)
     +next_tick(tick)
