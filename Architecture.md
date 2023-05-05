@@ -66,11 +66,14 @@ classDiagram
 
     +ITraciCommunictor(components: List[IComponent], max_tick: int, sumo_port: int, sumo_configuration: String)
     +add_component(IComponent)
-    +start()
-    +stop()
-    -simulation_step()
+    +run()
   }
 ```
+
+To show the progress of a run, the state or to stop a run, please use the following class methods:
+- `TraCICommunicator.progress(process_id: str)`
+- `TraCICommunicator.stateprocess_id: str)`
+- `TraCICommunicator.stop(process_id: str)`
 
 ## DataScience
 
