@@ -79,11 +79,41 @@ classDiagram
 
 - [ ] dynamic routing algorithm, that takes into consideration where other trains are driving and how that may affect travel times along different routes
 
-# Relationships between data models
+# Avoiding Deadlocks
 
-![Data models](https://user-images.githubusercontent.com/50149435/231407719-2237557b-a18a-4b0e-af30-138ee33724f0.svg)
+There is a [paper](https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00004138/Document_00020794.pdf) by Jörn Pachel, that describes two possible solutions to avoiding deadlocks in a simulation like ours.
 
-[Link](https://lucid.app/lucidchart/1cc49f9c-e879-4ea5-9c1e-544467fc6c61/edit?viewport_loc=2259%2C86%2C3414%2C1571%2C0_0&invitationId=inv_e71f8ee0-a4ab-4f18-a597-447e79f856c6) to the Lucidchart (view only).
+### Deadlock Avoiding by Dynamic Route Reservation
+
+In this method, trains that want to drive into a section reserve a number of sections for them to drive on according to rules. If a train wants to reserve an already reserved section, it is placed in a reservation queue and may only enter that section once it is in the first place of the queue. The rules are:
+
+1. Before a train is authorized to enter a track section, the route into that section must be reserved.
+2. If a route is reserved that leads into a track section with bidirectional operation other than a station track, the route to leave that section must also be reserved.
+3. If a track section to be reserved is still reserved for or occupied by another train, the reservation for that section is stacked to the next position.
+4. If a reservation is put into the stack behind another train, for that train, if not yet the case, the route to leave that section must be reserved.
+5. If a route to be reserved leads into a track that is reserved for or occupied by an opposing train, i.e. a train that will leave that section by moving into the section the route to be reserved comes from, the reservation of that route fails.
+6. A reservation comes only into effect if all following reservations that are initiated by that reservation by rules 2 and 4 are possible. If the reservation of a route fails, all reservations previously initiated by rules 2 and 4 fail, too.
+
+There is a proposed rule 7 for more efficiency in the network, that may be used to implement priority of trains:
+
+7. If the reservation of successive routes for a train ends in a section where this train is in the first position of the stack, then in all intermediate sections reserved for that train, the reservation can be moved to the first stack position.
+
+This method requires information on the future routing of the trains, as through the interaction rules a reservation until any station in the future of the train could be needed. With a limited queue of reservations, this could be mitigated. Another disadvantage of this system is, that "it seems possible that in very rare situations, a deadlock may occur."
+
+This method seems to fit to our architecture the best, so we will need to evaluate how bad potentially still occurring deadlocks are.
+
+### Movement Consequence Analysis
+
+In this method, before any train is allowed to move into a new block section, a complete analysis of the consequences that movement would have is calculated. So-called primary consequences describe necessary preconditions, that need to be given, before a train is allowed to enter a block section. They are:
+
+- trains ahead has cleared the section
+- opposing trains have cleared the section
+
+Secondary consequences describe consequences resulting from the movement of the train, regarding the train itself. Those consequences can be, that the train needs to keep moving through some sections of track in order to allow for some opposing train to then enter the track and not be stuck in a deadlock.
+
+Any of those consequences may have consequences of its own. For example, if a train is required to enter a section that is currently blocked by another train, that train will then have to move. That move can cause primary and secondary consequences in itself.
+
+To calculate if all the consequences can be met, a consequence tree has to be constructed and evaluated. I think, that for a big, busy and complex simulation like ours this could become a slow computation. Another constriction of this approach is, that all the routes of the entire trains need to be known before the calculation. This is not something we want, as we only route each train from platform to platform.
 
 # Domain questions
 
