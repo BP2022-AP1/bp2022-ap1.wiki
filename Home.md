@@ -20,6 +20,11 @@ This file contains secret variables, that shouldn't be shared. It overrides vari
 
 This file contains public environment variables for the test environment.
 
+### Important environment variables
+
+- `DISABLE_CELERY` - This variable disables running the simulation in a celery worker and enables the GUI representation of the simulation
+- `SUMO_DELAY` - This variable edits the delay time for the GUI representation of the simulation, enabled by `DISABLE_CELERY`.
+
 ## poe
 
 We're using `poethepoet` to define some handy commands for development. When you're not using the poetry shell, add a `poetry run` before every `poe`.
