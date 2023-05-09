@@ -465,6 +465,11 @@ classDiagram
     
 ```
 
+Here a more accurate version:
+
+![test](https://user-images.githubusercontent.com/45163503/237052786-a986eef4-8b2a-41e9-8911-e6386153a542.png)
+
+I recommend installing pgadmin and using their ERD-Tool.
 # Class types
 
 ## Configuration class
