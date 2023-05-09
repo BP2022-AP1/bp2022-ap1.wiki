@@ -2,43 +2,40 @@ You can find the diagrams in the repository [visual-paradigm-diagrams](https://g
 
 # Abstract architecture
 
-![Abstract Architecture](https://user-images.githubusercontent.com/45163503/227954209-0ed7cc9c-5487-4df1-a346-e96bb5038f47.svg)
+![Abstract Architecture](https://user-images.githubusercontent.com/45163503/237020526-154b9090-fead-48dd-95f5-b5a2fa78a88b.svg)
 
-The diagram shows the abstract architecture as component diagram.
+The diagram shows the abstract architecture as a component diagram. The abstract architecture contains the components and which component uses other ones.
 
-## REST API
-
-The REST API component handles and validates the incoming requests from users or the dashboard.
-
-## SUMO
-
-Framework for traffic simulation.
+Some notes regarding the REST API and SUMO components: The REST API component handles and validates incoming requests from users or the dashboard. SUMO is our framework for traffic simulation.
 
 # Interaction of components
 
 The interaction between components will be modeled as sequence diagrams.
 
 ## Start run
-![PUT _run](https://user-images.githubusercontent.com/45163503/229766659-143e8429-91f2-4847-80d2-ab6d35faa5f7.svg)
+The following sequence diagram shows the setup of the simulation. The setup contains loading the configurations and initializing the components. Afterward, it starts the simulation in a new process inside of the celery worker. This process is shown in the second diagram.
+
+![PUT _run](https://user-images.githubusercontent.com/45163503/237020890-7d433210-3665-46f2-8d48-00084ca4f40f.svg)
+
+![Celery Worker Process](https://user-images.githubusercontent.com/45163503/237021129-84134168-b16f-4ca9-ba8e-d34542d2cdb5.svg)
 
 ## Stop run
-![DELETE _run__id](https://user-images.githubusercontent.com/45163503/226667358-d17cfb5c-806f-47e6-9534-b34880936ec9.svg)
+
+![DELETE _run__id](https://user-images.githubusercontent.com/45163503/237021204-50902ed5-069d-473f-b5f6-994a55749d30.svg)
 
 ## Get progress of run
-![GET _run__id](https://user-images.githubusercontent.com/45163503/227145354-c6c2e3b1-f473-43b8-aca9-3984164ce6df.svg)
 
-## Get results from data science components
-![GET _component_data-science__id_result_run=run_id](https://user-images.githubusercontent.com/45163503/226668474-cbfc3efb-7d33-4d30-8d0f-c6b88798d1cd.svg)
+![GET _run__id](https://user-images.githubusercontent.com/45163503/237021253-cf4e02d0-3fb1-4bd2-afb7-c94cb9b81f1e.svg)
 
 # Component interfaces
 
-The component interfaces will be modeled as component diagram.
+The component interfaces will be modeled as component diagram. An Interface is a well-defined class to use.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/229766710-343b3929-2ab3-4e07-adc0-8b456d5b51fd.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/237021394-2fe3e989-f9e1-4449-89a3-1c10cd96f873.svg)
 
 # Concrete architecture
 
-The concrete architecture will be modeled as class diagram. Everybody is responsible to update their own interface-classes with [mermaid](https://mermaid.js.org/syntax/classDiagram.html).
+The concrete architecture will be modeled as class diagram. Everybody is responsible to update their interface-classes with [mermaid](https://mermaid.js.org/syntax/classDiagram.html).
 
 ## Implementor
 
