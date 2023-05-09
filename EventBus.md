@@ -134,3 +134,5 @@ sequenceDiagram
     EventDistributor-->>-Component:  
     deactivate Component
 ```
+
+When implementing the `EventDistributor` [this](https://stackoverflow.com/questions/10879806/how-to-intercept-a-method-call-which-doesnt-exist) maybe helpful.
