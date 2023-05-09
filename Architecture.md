@@ -31,7 +31,7 @@ The following sequence diagram shows the setup of the simulation. The setup cont
 
 The component interfaces will be modeled as component diagram. An Interface is a well-defined class to use.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/237021394-2fe3e989-f9e1-4449-89a3-1c10cd96f873.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/237028248-aad3183a-360b-4ef1-9c6a-7ede8f237559.svg)
 
 # Concrete architecture
 
@@ -39,21 +39,15 @@ The concrete architecture will be modeled as class diagram. Everybody is respons
 
 ## Implementor
 
-The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the TraCICommunicator to start the simulation.
+The Implementor component contains the functions to execute the requested action. It initializes the Components for the Simulation and works with the Communicator to start the simulation. This will only be used internally by the same developer and that's why not be documented.
 
-```mermaid
-classDiagram
-  class IImplementor{
-  }
-```
-
-## TraCICommunicator
+## Communicator
 
 It calls the DataScience module after the completion of the simulation.
 
 ```mermaid
 classDiagram
-  class ITraCICommunicator {
+  class ICommunicator {
     +progress: float
     +sumo_running: bool
     -configuration: String
@@ -68,21 +62,13 @@ classDiagram
 ```
 
 To show the progress of a run, the state or to stop a run, please use the following class methods:
-- `TraCICommunicator.progress(process_id: str)`
-- `TraCICommunicator.stateprocess_id: str)`
-- `TraCICommunicator.stop(process_id: str)`
+- `Communicator.progress(process_id: str)`
+- `Communicator.stateprocess_id: str)`
+- `Communicator.stop(process_id: str)`
 
 ## DataScience
 
-Evaluates the logged data and calculates data.
-
-```mermaid
-classDiagram
-  class IAnalysisCalculator {
-  }
-  class IAnalysisResult {
-  }
-```
+Evaluates the logged data and calculates data. This will only be used internally by the same developer and that's why not be documented.
 
 ## Logger
 
@@ -481,7 +467,7 @@ Please keep the OpenAPI3 definition, postman collections and the [database class
 
 ## Functionality class
 
-Interface to interact with as TraCICommunicator. Pass an object of the configuration class the the according functionality class during the initialization.  
+Interface to interact with a Communicator. Pass an object of the configuration class the the according functionality class during the initialization.  
 
 ## Interaction between classes
 
