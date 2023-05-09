@@ -1,10 +1,20 @@
-Here I present two alternatives for an Event Bus system. The first called "Hijacking the Logger" is easier to integrate into the existing architecture but it is not a architecturally clean solution. The second alternative called "More Abstraction" is cleaner but more work.
+Here I present two alternatives for an Event Bus system. The first called "Hijacking the Logger" is easier to integrate into the existing architecture but it is not a architecturally clean solution. The second alternative called "More Indirection" is cleaner but more work.
+
+No matter the alternative all event consuming objects should be able to register callbacks for specific event types. These callbacks should then be called when such an event is logged. The registration returns a handle that can be used for unregistration later.
 
 ```mermaid
 sequenceDiagram
     activate EventConsumer
-    EventConsumer->>+EventBus: register_callback()
+    EventConsumer->>+EventBus: register_callback(callback, event_type)
     EventBus-->>-EventConsumer: handle
+    deactivate EventConsumer
+```
+
+```mermaid
+sequenceDiagram
+    activate EventConsumer
+    EventConsumer->>+EventBus: unregister_callback(handle)
+    EventBus-->>-EventConsumer:  
     deactivate EventConsumer
 ```
 
@@ -60,7 +70,7 @@ sequenceDiagram
     deactivate Component
 ```
 
-## More Abstraction
+## More Indirection
 
 ```mermaid
 classDiagram
