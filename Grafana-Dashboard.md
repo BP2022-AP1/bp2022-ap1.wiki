@@ -2,6 +2,16 @@ In the Dashboard all relevant simulation results will be displayed. To get a bet
 
 ## Run based Dashboard
 
+### Annotations
+
+#### Faults
+
+All faults will be annotated in timeseries diagrams. Faults will be marked by a red line and a title specifying the type.
+
+#### Train Spawns
+
+All train spawns will be annotated in timeseries diagrams. Train spawns will be marked by a red line a title specifying the train id.
+
 ### Time
 
 #### Verkehrsleistung akkumuliert
