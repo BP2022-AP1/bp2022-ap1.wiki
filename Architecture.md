@@ -31,7 +31,7 @@ The following sequence diagram shows the setup of the simulation. The setup cont
 
 The component interfaces will be modeled as component diagram. An Interface is a well-defined class to use.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/237028248-aad3183a-360b-4ef1-9c6a-7ede8f237559.svg)
+![Interfaces](https://user-images.githubusercontent.com/45163503/237031614-c5f02f29-54ce-4b2c-b6f0-e51247887061.svg)
 
 # Concrete architecture
 
@@ -55,7 +55,7 @@ classDiagram
     -current_tick: int
     -max_tick: int
 
-    +ITraciCommunictor(components: List[IComponent], max_tick: int, sumo_port: int, sumo_configuration: String)
+    +ICommunictor(components: List[IComponent], max_tick: int, sumo_port: int, sumo_configuration: String)
     +add_component(IComponent)
     +run()
   }
@@ -147,7 +147,7 @@ classDiagram
   }
 ```
 
-## Interlocking
+## RouteController
 
 ```mermaid
 classDiagram
@@ -168,9 +168,9 @@ classDiagram
     }
 ```
 
-## TraCIWrapper
+## SimulationObjects
 
-Provides utility-functions to edit the simulation.
+Provides utility-functions to update objects in the simulation.
 
 ```mermaid
 classDiagram
@@ -241,6 +241,16 @@ classDiagram
         tracks: List[ISimulationTrack]
         platforms: List[ISimulationPlatform]
         +nextTick(tick: int)
+    }
+```
+
+## TrainSpawner
+
+It provides functionality to spawn trains in the simulation.
+
+```mermaid
+
+    class ITrainSpanwe {
     }
 ```
 
