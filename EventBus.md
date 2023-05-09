@@ -81,6 +81,7 @@ classDiagram
     class Logger {
     }
     class EventBus {
+        <<singleton>>
         +callbacks: list[tuple[callable[[Event], None], EventType]]
         +register_callback(callback: callable[[Event], None], event_type: EventType): UUID
         +unregister_callback(handle: UUID)
