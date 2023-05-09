@@ -249,7 +249,7 @@ classDiagram
 It provides functionality to spawn trains in the simulation.
 
 ```mermaid
-
+classDiagram
     class ITrainSpanwe {
     }
 ```
