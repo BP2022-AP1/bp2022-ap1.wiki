@@ -78,6 +78,8 @@ sequenceDiagram
 
 This alternative abstracts the logger interface into `ILogger` and enables the usage of arbitrary many objects using this interface. Two of these objects are the already existing logger and also the `EventBus`. Objects inheriting from `Component` now communicate with the `EventDistributor` instead of the `Logger` using the same interface. The `EventDistributor` then forwards the call to `Logger` and `EventBus`. The `EventBus` then uses an `Event` having an `EventType` instead of the `LogEntry`. The `Event` holds all the data the `LogEntry` would hold. The rest of the mechanism works same as the first alternative presented above.
 
+The disadvantage is that it is more work and one has to change more existing code. Especially the code concerning the interaction with the logger interface.
+
 ```mermaid
 classDiagram
     class ILogger {
