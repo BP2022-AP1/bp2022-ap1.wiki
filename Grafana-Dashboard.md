@@ -12,6 +12,10 @@ Shows the accumulated Verkehrsleistung over a period of time with all injected f
 
 Shows the Verkehrsleistung over a period of time for the last 60 seconds with all injected faults.
 
+#### Coal Demand
+
+Shows the graphs for coal demand of all demand schedules associated with the given run id.
+
 ### Scalar
 
 #### Verkehrsmenge
