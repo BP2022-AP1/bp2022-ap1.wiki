@@ -20,6 +20,10 @@ sequenceDiagram
 
 ## Hijacking the Logger
 
+This solution requires minimal change in already existing code and is therefore very simple to integrate into the current architecture. The idea is to override the `save` method of `LogEntry` and to notify the `EventBus` there. The `EventBus` takes the `LogEntry` as argument and then looks for all registered callbacks associated with the entrys type and calls them passing the entry as argument again. 
+
+The downside is that it violates the single responsibility principle. The `Logger` is not responsible for managing an event system.
+
 ```mermaid
 classDiagram
     class BaseModel {
@@ -71,6 +75,8 @@ sequenceDiagram
 ```
 
 ## More Indirection
+
+This alternative abstracts the logger interface into `ILogger` and enables the usage of arbitrary many objects using this interface. Two of these objects are the already existing logger and also the `EventBus`. Objects inheriting from `Component` now communicate with the `EventDistributor` instead of the `Logger` using the same interface. The `EventDistributor` then forwards the call to `Logger` and `EventBus`. The `EventBus` then uses an `Event` having an `EventType` instead of the `LogEntry`. The `Event` holds all the data the `LogEntry` would hold. The rest of the mechanism works same as the first alternative presented above.
 
 ```mermaid
 classDiagram
