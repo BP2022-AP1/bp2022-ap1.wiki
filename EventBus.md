@@ -137,7 +137,7 @@ sequenceDiagram
 
 ## Updated version of "More Indirection"
 
-This version addresses the issue that `EventBus` and `EventDistributor` are more or less the same. The `Logger` should be also an event consumer. The `log`method of `EventBus` stands for all methods the `Logger` currently has.
+This version addresses the issue that `EventBus` and `EventDistributor` are more or less the same. The `Logger` should be also an event consumer. The `log` method of `EventBus` stands for all methods the `Logger` currently has.
 
 ```mermaid
 classDiagram
@@ -156,7 +156,16 @@ classDiagram
   class Event {
     +arguments: dict[str, any]
   }
-  class EvenType {
+  class EventType {
     <<enum>>
   }
+  class Logger {
+  }
+
+  Component "" *-- "1" EventBus: event_bus
+  EventBus --> Event: creates
+  Event "" *-- "1" EventType
+  EventBus --> EventConsumer: notifies
+  EventConsumer --> EventBus: (un)registers callbacks
+  Logger --> EventConsumer: is
 ```
