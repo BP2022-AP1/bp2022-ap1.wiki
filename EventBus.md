@@ -135,4 +135,28 @@ sequenceDiagram
     deactivate Component
 ```
 
-When implementing the `EventDistributor` [this](https://stackoverflow.com/questions/10879806/how-to-intercept-a-method-call-which-doesnt-exist) might be helpful.
+## Updated version of "More Indirection"
+
+This version addresses the issue that `EventBus` and `EventDistributor` are more or less the same. The `Logger` should be also an event consumer. The `log`method of `EventBus` stands for all methods the `Logger` currently has.
+
+```mermaid
+classDiagram
+  class Component {
+  }
+  class EventBus {
+    +callbacks: list[tuple[callable[[Event], None], EventType]]
+    +register_callback(callback: callable[[Event], None], event_type: EventType): UUID
+    +unregister_callback(handle: UUID)
+    +log(*args, **kwargs)
+  }
+  class EventConsumer {
+    +event_handle: UUID
+    +on_event(event: Event)
+  }
+  class Event {
+    +arguments: dict[str, any]
+  }
+  class EvenType {
+    <<enum>>
+  }
+```
