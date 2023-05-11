@@ -169,3 +169,15 @@ classDiagram
   EventConsumer --> EventBus: (un)registers callbacks
   Logger --> EventConsumer: is
 ```
+
+```mermaid
+sequenceDiagram
+  activate Component
+  Component->>+EventBus: log(*args, **kwargs)
+  EventBus->>+Event: __init__(*args, **kwargs)
+  Event-->>-EventBus:  
+  EventBus->>+EventConsumer: on_event(event)
+  EventConsumer-->-EventBus:  
+  EventBus-->-Component:  
+  deactivate Component
+```
