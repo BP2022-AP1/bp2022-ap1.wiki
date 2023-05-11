@@ -244,13 +244,14 @@ classDiagram
     }
 ```
 
-## TrainSpawner
+## TrainBuilder
 
 It provides functionality to spawn trains in the simulation.
 
 ```mermaid
 classDiagram
-    class ITrainSpanwe {
+    class ITrainBuilder {
+        +spawn_train(identifier: str, timetable: List[str], train_type: str) -> bool
     }
 ```
 
