@@ -38,11 +38,21 @@ Shows the Verkehrsleistung for the entire run.
 
 ## Config Based Dashboard
 
+### Annotations
+
+#### Coal Train Spawns
+
+All coal train spawns will be annotated in timeseries diagrams. Train spawns will be marked by a red line a title specifying the train id.
+
 ### Time
 
 #### Verkehrsleistung
 
 Shows the average Verkehrsleistung for all runs of the config for a period of time.
+
+#### Coal Demand
+
+Shows the graphs for coal demand of all demand schedules associated with the given config id.
 
 ### Scalar
 
