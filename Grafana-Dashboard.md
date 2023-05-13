@@ -42,7 +42,7 @@ Shows the Verkehrsleistung for the entire run.
 
 #### Coal Train Spawns
 
-All coal train spawns will be annotated in timeseries diagrams. Train spawns will be marked by a red line a title specifying the train id.
+All coal train spawns will be annotated in timeseries diagrams. Train spawns will be marked by a red line a title specifying the corresponding demand schedule configuration id.
 
 ### Time
 
