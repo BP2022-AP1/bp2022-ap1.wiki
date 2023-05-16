@@ -46,6 +46,10 @@ All coal train spawns will be annotated in timeseries diagrams. Train spawns wil
 
 ### Time
 
+#### Arrival and Departure Time Window over Time
+
+Returns the arrival and departure window sizes over time by a given config id.
+
 #### Verkehrsleistung
 
 Shows the average Verkehrsleistung for all runs of the config for a period of time.
