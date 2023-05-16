@@ -192,5 +192,10 @@ Emitting of events is simple and replaces calling logger methods. So instead of 
 
 To subscribe to events you have to register a callback and an associated `EventType` at the `EventBus`. You therefore call in for example `__init__` of your `Component` the method `self.event_bus.register_callback(callback, EventType.TRAIN_SPAWN)`. `callback` here is a callable taking an `Event` as argument. The event has the attributes `event_type` and `arguments` where `arguments` holds a dictionary containing all arguments given to the method call to the `EventBus` that emitted the event.
 
+When registering a callback you get back a `handle`. You can use this handle to unregister the callback by calling `self.event_bus.unregister(handle)`.
+
 ### Defining new Events
 
+To define a new event you have to add a new entry to `EventBus.EVENT_METHODS` in `src.event_bus.event_bus.py`. The key is the name of the method one has to call on the `EventBus` to emit the new event. The value is a tuple containing a list of strings and the EventType associated with the event. The list contains the names of all arguments one needs to pass to the mentioned method call.
+
+All Components that need to react to the new Event (for example the `Logger`) have to subscribe to it as described above.  
