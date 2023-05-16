@@ -181,3 +181,16 @@ sequenceDiagram
   EventBus-->-Component:  
   deactivate Component
 ```
+
+## Usage
+
+### Emitting Events
+
+Emitting of events is simple and replaces calling logger methods. So instead of for example calling `self.logger.spawn_train(tick, train_id)` you would now call `self.event_bus.spawn_train(tick, train_id)`. All classes inheriting from `Component` therefore hold a reference to `event_bus` instead of a `logger` reference. When calling methods of `event_bus` they are automatically to the `logger` if the `logger` has subscribed to them.
+
+### Subscribing to Events
+
+To subscribe to events you have to register a callback and an associated `EventType` at the `EventBus`. You therefore call in for example `__init__` of your `Component` the method `self.event_bus.register_callback(callback, EventType.TRAIN_SPAWN)`. `callback` here is a callable taking an `Event` as argument. The event has the attributes `event_type` and `arguments` where `arguments` holds a dictionary containing all arguments given to the method call to the `EventBus` that emitted the event.
+
+### Defining new Events
+
