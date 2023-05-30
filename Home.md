@@ -6,19 +6,23 @@ Welcome to the bp2022-ap1 wiki!
 
 We're loading public environment variables with docker compose and secret ones with poe.
 
-We have three files that contain environment variables.
+We have four files that contain environment variables.
 
 ### `.env.shared`
 
-This file contains harmless public environment variables.
-
-### `.env.secret`
-
-This file contains secret variables, that shouldn't be shared. It overrides variables from `.env.shared`, `.env.shared` and `os`.
+This file contains harmless public environment variables. They are used by every deployment (test, dev, prod) but can be overriden.
 
 ### `.env.test`
 
 This file contains public environment variables for the test environment.
+
+### `.env.dev`
+
+This file contains public environment variables for the dev environment.
+
+### `.env.secret`
+
+This file contains secret variables for the production environment, that shouldn't be shared. It overrides variables from `.env.shared`, `.env.shared` and `os`.
 
 ### Important environment variables
 
