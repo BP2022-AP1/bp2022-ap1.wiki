@@ -63,12 +63,12 @@ classDiagram
 - [x] set fahrstrassen when a train enters a new track_segment
 - [x] set fahrstrassen when called (for the first fahrstrasse)
 - [x] set fahrstrassen according to schedule (route correctly)
-- [ ] routing algorithm that avoids deadlocks
+- [x] routing algorithm that avoids deadlocks
 
 ### Should have:
 
 - [ ] make cargo trains have priority over passenger trains
-- [ ] reevaluate routes when a fault gets inserted
+- [x] reevaluate routes when a fault gets inserted
 
 ### Could have:
 
