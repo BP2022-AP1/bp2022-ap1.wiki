@@ -198,6 +198,7 @@ classDiagram
         +max_speed: float
         +route: String
         +timetable: ITimetable
+        +current_platform: IPlatform
         +new(train_type: String, platform: ISimulationPlatform, timetable: ITimetable)
     }
 
