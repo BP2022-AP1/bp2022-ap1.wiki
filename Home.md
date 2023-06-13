@@ -109,4 +109,4 @@ def create_run(token=None):
 3. If you haven't used the database before (or if the schema is outdated), run `poetry run poe db create` or `poetry run poe db recreate`
 4. Open another terminal and run `poetry run poe gui`
 5. Open yet another terminal and run `poetry run poe insert-config`, keep track of the identifier after the *simulation configuration: *
-6. Run the following command, but replace the *<<uuid>>* with the *simulation configuration* id from the step before `curl -X POST http://localhost:5000/run -H 'Content-Type: application/json' -d '{"simulation_configuration": "<<uuid>>"}'`
+6. Run the following command, but replace the *UUID* with the *simulation configuration* id from the step before `curl -X POST http://localhost:5000/run -H 'Content-Type: application/json' -d '{"simulation_configuration": "UUID"}'`
