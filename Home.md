@@ -86,3 +86,27 @@ A dev dependency doesn't directly impact the product, e.g., linting or command d
 If you run `poe prod`, you can access the endpoint at port 8090.
 If you run `poe dev`, you can access the endpoint at port 5010.
 The celery-worker is not available outside of docker. But you can the redis database with the celery client at port 5432.
+
+# Running the Simulation with a graphical output (`sumo-gui`)
+
+This process is relatively manual. Please follow the steps below:
+
+1. edit `src/api/run.py`, so that the post request to the create_run route does not need a token:
+
+```python
+@bp.route("/run", methods=["post"])
+# @token_required()
+def create_run(token=None):
+    """Create a run"""
+    schema = schemas.RunConfiguration()
+
+    body = parser.parse(schema, request, location="json")
+
+    return impl.run.create_run(body, token)
+```
+
+2. Start the database docker container using this command: `docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up postgresql`
+3. If you haven't used the database before (or if the schema is outdated), run `poetry run poe db create` or `poetry run poe db recreate`
+4. Open another terminal and run `poetry run poe gui`
+5. Open yet another terminal and run `poetry run poe insert-config`, keep track of the identifier after the *simulation configuration: *
+6. Run the following command, but replace the *<<uuid>>* with the *simulation configuration* id from the step before `curl -X POST http://localhost:5000/run -H 'Content-Type: application/json' -d '{"simulation_configuration": "<<uuid>>"}'`
