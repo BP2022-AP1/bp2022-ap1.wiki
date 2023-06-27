@@ -31,7 +31,7 @@ The following sequence diagram shows the setup of the simulation. The setup cont
 
 The component interfaces will be modeled as component diagram. An Interface is a well-defined class to use.
 
-![Interfaces](https://github.com/BP2022-AP1/bp2022-ap1/assets/45163503/a8da5acc-26af-4b50-9483-a7c02a72215d)
+![Interfaces](https://github.com/BP2022-AP1/bp2022-ap1/assets/45163503/e2fac996-3b5a-437f-9612-9afd3b6b975e)
 
 # Concrete architecture
 
