@@ -2,7 +2,7 @@ You can find the diagrams in the repository [visual-paradigm-diagrams](https://g
 
 # Abstract architecture
 
-![Abstract Architecture](https://user-images.githubusercontent.com/45163503/237020526-154b9090-fead-48dd-95f5-b5a2fa78a88b.svg)
+![Abstract Architecture](https://github.com/BP2022-AP1/bp2022-ap1/assets/45163503/311422d7-149b-4426-9bb3-706782c72a9c)
 
 The diagram shows the abstract architecture as a component diagram. The abstract architecture contains the components and which component uses other ones.
 
@@ -31,7 +31,7 @@ The following sequence diagram shows the setup of the simulation. The setup cont
 
 The component interfaces will be modeled as component diagram. An Interface is a well-defined class to use.
 
-![Interfaces](https://user-images.githubusercontent.com/45163503/237031614-c5f02f29-54ce-4b2c-b6f0-e51247887061.svg)
+![Interfaces](https://github.com/BP2022-AP1/bp2022-ap1/assets/45163503/a8da5acc-26af-4b50-9483-a7c02a72215d)
 
 # Concrete architecture
 
