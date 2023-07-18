@@ -165,6 +165,9 @@ Additinoally, the class provides the following attributes:
 
 The `ScheduleBlockedFault` has the additional attribute `spawner`, which is the currently used `Spawner` object, in order to block `Schedules` from this class.
 
+### FaultStrategy
+The `Fault` classes use strategies to determine, if the `Fault` should be injected or resolved in the current simulation tick. This enables planned and unplanned faults. The specific strategies `RegularFaultStrategy` and `RandomFaultStrategy` implement the methods `should_inject` and `should_resolve` of the abstract class `FaultStrategy` both inherit from. The methods return a boolean which indicates the decision made on basis of probability or comparison of configured and current ticks.
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
