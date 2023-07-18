@@ -1,6 +1,6 @@
 Welcome to the bp2022-ap1 wiki!
 
-This wiki contains information about the architecture of the project. The chapter [Architecture](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Architecture) introduces the components, their responsibility, and their interaction. The following chapters contains information about each component.
+This wiki contains information about the architecture of the project. The chapter [Architecture](https://github.com/BP2022-AP1/bp2022-ap1/wiki/Architecture) introduces the components, their responsibility, and their interaction. The following chapters contain information about each component.
 
 If you want to know more about the development environment, please visit the [README](https://github.com/BP2022-AP1/bp2022-ap1/blob/dev/README.md) of this repository.
 
