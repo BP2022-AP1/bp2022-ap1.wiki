@@ -144,7 +144,7 @@ classDiagram
 ### FaultInjector
 The class `FaultInjector` holds all `Fault` objects in the simulation. Its function `next_tick` gets called for every simulation tick and passes the tick to all `Fault` objects. It also offers the method `add_fault` to register new `Fault` objects. This happens in the initialization for configured faults. 
 
-### Faults
+### Fault
 The `Fault` classes provide the functionality to manipulate elements of the simulation, which should be affected by the fault injection. This is enabled by the following classes: 
 - `PlatformBlockedFault`
 - `ScheduleBlockedFault`
@@ -167,6 +167,18 @@ The `ScheduleBlockedFault` has the additional attribute `spawner`, which is the 
 
 ### FaultStrategy
 The `Fault` classes use strategies to determine, if the `Fault` should be injected or resolved in the current simulation tick. This enables planned and unplanned faults. The specific strategies `RegularFaultStrategy` and `RandomFaultStrategy` implement the methods `should_inject` and `should_resolve` of the abstract class `FaultStrategy` both inherit from. The methods return a boolean which indicates the decision made on basis of probability or comparison of configured and current ticks.
+
+### FaultConfiguration
+Each `Fault` class has a corresponding `FaultConfiguration` class. The `FaultConfiguration` classes are stored in a database with ORM and provide information needed by the `Fault` objects. This includes the following attributes:
+- **`start_time`**. The simulated second in which the `Fault` should be injected. Only used when using a `RegularFaultStrategy`.
+- **`end_time`**. The simulated second in which the `Fault` should be resolved. Only used when using a `RegularFaultStrategy`.
+- **`inject_probability`**. Probability with which a `Fault` gets injected in a simulation tick. Only used when using a `RandomFaultStrategy`.
+- **`resolve_probability`**. Probability with which a `Fault` gets resolved in a simulation tick. Only used when using a `RandomFaultStrategy`.
+- **`description`**. Optional description to provide information about the specifics of a `Fault`.
+- **`strategy`**. String `"regular"` or `"random"` that indicates the type of strategy that should be used.
+- **`affected_element_id`**. The id of the simulation object, that should be affected by the `Fault`. 
+
+Some `FaultConfigurations` may include a field to set a value to a new one. This is for example the case for the `TrainSpeedFaultConfiguration` which includes the attribute `new_speed`.
 
 ## Possible types of injected faults that affect:
 * Tracks
