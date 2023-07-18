@@ -136,15 +136,18 @@ Spawns trains and people defined by a schedule, parameters or data from outside.
 
 ```mermaid
 classDiagram
-  class ISpawner {
+  class Spawner {
     +configuration: SpawnerConfiguration
+    +train_spawner: TrainBuilder
     +next_tick(tick: int)
     +get_schedule(schedule_id: str): Schedule
   }
   class ISpawnerDisruptor {
+    <<interface>>
     +block_schedule(schedule_id: int)
     +unblock_schedule(schedule_id: int)
   }
+  Spawner ..> ISpawnerDisruptor: implements
 ```
 
 ## RouteController
