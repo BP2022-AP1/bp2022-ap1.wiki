@@ -141,6 +141,9 @@ classDiagram
   }
 ```
 
+### FaultInjector
+The class `FaultInjector` holds all `Fault` objects in the simulation. Its function `next_tick` gets called for every simulation tick and passes the tick to all `Fault` objects. It also offers the method `add_fault` to register new `Fault` objects. This happens in the initialization for configured faults. 
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
