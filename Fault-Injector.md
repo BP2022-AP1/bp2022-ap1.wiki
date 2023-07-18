@@ -1,3 +1,12 @@
+# FaultInjection
+FaultInjection is used to interrupt or change the normal behaviour of a simulation. At the moment, there are the following classes, which enable the injection of various faults: 
+- _`PlatformBlockedFault`_
+- `ScheduleBlockedFault`
+- `TrackBlockedFault`
+- `TrackSpeedLimitFault`
+- _`TrainPrioFault`_
+- `TrainSpeedFault`
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
