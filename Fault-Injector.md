@@ -1,13 +1,13 @@
 # FaultInjection
-FaultInjection is used to interrupt or change the normal behaviour of a simulation. At the moment, there are the following classes, which enable the injection of various faults: 
-- _`PlatformBlockedFault`_
-- `ScheduleBlockedFault`
-- `TrackBlockedFault`
-- `TrackSpeedLimitFault`
-- _`TrainPrioFault`_
-- `TrainSpeedFault`
+FaultInjection is used to interrupt or change the normal behaviour of a simulation. At the moment, the fault incetion allows the following cases:
+- _Block a platform in order to prevent trains from using it_
+- Block schedules to cancel train departures
+- Block tracks so they can not be used
+- Change the speed limit of a track
+- _Change the priority of a train_
+- Change the maximum speed of a train in order to slow it down
 
-The `Faults` written in _italic_ are currently not fully functionally, mainly because they affect parts of the simulation, which are currently not used by the `RouteController`.
+The cases written in _italic_ are currently not fully functionally, mainly because they affect parts of the simulation, which are currently not used by the `RouteController`.
 
 ## Architecture of the Component for fault injection
 
