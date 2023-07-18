@@ -155,6 +155,16 @@ The `Fault` classes provide the functionality to manipulate elements of the simu
 
 All of these classes inherit from an abstract class `Fault`, which provides attributes and methods, all speicific `Fault` classes should have. This includes the methods `inject_fault`, `resolve_fault` and `next_tick`. While the first two of them are abstract, the latter provides functionality to inject or resolve the `Fault`. The decision for that depends on the used strategy, which will be explained later on this page.
 
+Additinoally, the class provides the following attributes:
+- **`injected: bool`**. Indicates, if a `Fault` is currently injected.
+- **`configuration: FaultConfiguration`**. The configuration, which provides configuration data for the `Fault` like the affected simulation object.
+- **`event_bus: EventBus`**. The `EventBus`, which enables to log and distribute events in the software system. For more info see the according wiki page.
+- **`simulation_object_updater: SimulationObjectUpdatingComponent`**. The component which holds the simulaton elements, see the `wrapper` wiki page.
+- **`interlocking_disruptor: IInterlockingDisruptor`**. Interface used by the `RouteController` component. In the case of injecting or resolving a fault this component may need a notification. 
+- **`strategy: FaultStrategy`**. The strategy, which helps with the decision wether a `Fault` should be injected in the current simulation tick. 
+
+The `ScheduleBlockedFault` has the additional attribute `spawner`, which is the currently used `Spawner` object, in order to block `Schedules` from this class.
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
