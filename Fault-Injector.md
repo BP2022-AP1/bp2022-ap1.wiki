@@ -7,6 +7,8 @@ FaultInjection is used to interrupt or change the normal behaviour of a simulati
 - _`TrainPrioFault`_
 - `TrainSpeedFault`
 
+The `Faults` written in _italic_ are currently not fully implemented, mainly because they affect parts of the simulation, which are currently not used by the `RouteController`.
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
