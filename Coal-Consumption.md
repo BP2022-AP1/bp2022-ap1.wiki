@@ -43,7 +43,7 @@ Furthermore we need some constants:
 - [Efficiency of power station Jänschwalde](https://de.wikipedia.org/wiki/Kraftwerk_J%C3%A4nschwaldeAufbau_und_Technische_Daten): $0.355$ %
 - [Efficiency of power station Boxberg](https://de.wikipedia.org/wiki/Kraftwerk_Boxberg#Aufbau_und_technische_Daten): $0.42$ %
 - [Efficiency of power station Schwarze Pumpe](https://de.wikipedia.org/wiki/Kraftwerk_Schwarze_Pumpe#Technische_Daten): $0.4$ %
-- [Energy content of coal](https://enertrag.org/kwh/braunkohle/): $2.5$ MWh/t
+- [Energy content of coal](https://enertrag.org/kwh/braunkohle/): $2.46$ MWh/t
 
 From these value we can now first calculate the time all power stations would have work on their maximum capacity to deliver the produced electricity:
 
@@ -61,8 +61,6 @@ This mass of coal can be scaled to simulate power plant on half its capacity for
 
 ## Determining when to spawn a train
 
-**Assumption:** One coal train can hold 528 tons of coal.
+**Assumption:** One coal train can hold 960 tons of coal.
 
-I don't know how reliable the [source](https://youtu.be/sJYPPdm-HdE?t=39) for this is. According to the source an empty waggon weighs 40 tons and a filled one 73 tons. This results in 33 tons of coal content. One train has 16 waggons. Therefore one train can carry 528 tons of coal.
-
-The needed coal is integrated over time. Whenever the mass of this coal reaches 528 tons a train is spawned and the integrated mass is reduced by 528 tons.
+The needed coal is integrated over time. Whenever the mass of this coal reaches 960 tons a train is spawned and the integrated mass is reduced by 960 tons.
