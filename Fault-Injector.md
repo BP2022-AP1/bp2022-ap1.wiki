@@ -144,6 +144,17 @@ classDiagram
 ### FaultInjector
 The class `FaultInjector` holds all `Fault` objects in the simulation. Its function `next_tick` gets called for every simulation tick and passes the tick to all `Fault` objects. It also offers the method `add_fault` to register new `Fault` objects. This happens in the initialization for configured faults. 
 
+### Faults
+The `Fault` classes provide the functionality to manipulate elements of the simulation, which should be affected by the fault injection. This is enabled by the following classes: 
+- `PlatformBlockedFault`
+- `ScheduleBlockedFault`
+- `TrackBlockedFault`
+- `TrackSpeedLimitFault`
+- `TrainPrioFault`
+- `TrainSpeedFault`
+
+All of these classes inherit from an abstract class `Fault`, which provides attributes and methods, all speicific `Fault` classes should have. This includes the methods `inject_fault`, `resolve_fault` and `next_tick`. While the first two of them are abstract, the latter provides functionality to inject or resolve the `Fault`. The decision for that depends on the used strategy, which will be explained later on this page.
+
 ## Possible types of injected faults that affect:
 * Tracks
    * blocked
