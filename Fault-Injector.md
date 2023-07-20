@@ -180,5 +180,7 @@ Each `Fault` class has a corresponding `FaultConfiguration` class. The `FaultCon
 
 Some `FaultConfigurations` may include a field to set a value to a new one. This is for example the case for the `TrainSpeedFaultConfiguration` which includes the attribute `new_speed`.
 
+Examples for the configuration can be found in scripts/insert_fault_injection_examples.py.
+
 ## Fault Chains
 The functionality for fault chains is not fully developed yet. The `EventBus` can distribute events within the software system, but the `FaultInjection` component is lacking the implementation for reacting on these events. 
