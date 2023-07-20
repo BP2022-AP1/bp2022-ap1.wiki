@@ -186,6 +186,7 @@ Examples for the configuration can be found in scripts/insert_fault_injection_ex
 The functionality for fault chains is not fully developed yet. The `EventBus` can distribute events within the software system, but the `FaultInjection` component is lacking the implementation for reacting on these events. 
 
 ⚠ The following is just a proof of concept ⚠
+
 An very hardcoded example for a fault chain can be seen below. A serious implementation could use an additional `FaultStrategy`, which could allow dependencies between `Faults`
 ```Python
 class FaultInjector(Component):
