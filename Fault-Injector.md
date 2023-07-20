@@ -179,3 +179,6 @@ Each `Fault` class has a corresponding `FaultConfiguration` class. The `FaultCon
 - **`affected_element_id`**. The id of the simulation object, that should be affected by the `Fault`. 
 
 Some `FaultConfigurations` may include a field to set a value to a new one. This is for example the case for the `TrainSpeedFaultConfiguration` which includes the attribute `new_speed`.
+
+## Fault Chains
+The functionality for fault chains is not fully developed yet. The `EventBus` can distribute events within the software system, but the `FaultInjection` component is lacking the implementation for reacting on these events. 
