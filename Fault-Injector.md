@@ -187,7 +187,7 @@ The functionality for fault chains is not fully developed yet. The `EventBus` ca
 
 ⚠ The following is just a proof of concept ⚠
 
-An very hardcoded example for a fault chain can be seen below. A serious implementation could use an additional `FaultStrategy`, which could allow dependencies between `Faults`
+A very hardcoded example for a fault chain can be seen below. A serious implementation could use an additional `FaultStrategy`, which could allow dependencies between `Faults`
 ```Python
 class FaultInjector(Component):
     """
