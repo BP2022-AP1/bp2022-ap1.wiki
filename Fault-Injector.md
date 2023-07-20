@@ -186,7 +186,8 @@ Examples for the configuration can be found in scripts/insert_fault_injection_ex
 The functionality for fault chains is not fully developed yet. The `EventBus` can distribute events within the software system, but the `FaultInjection` component is lacking the implementation for reacting on these events. 
 
 An hardcoded example for fault chains can be seen below. ⚠ This just a proof of concept ⚠
-`class FaultInjector(Component):
+```Python
+class FaultInjector(Component):
     """
     Class for fault injection. Faults can be injected into the
     InterlockingController, the Spawner and the Wrapper
@@ -222,4 +223,5 @@ An hardcoded example for fault chains can be seen below. ⚠ This just a proof o
                 self.event_bus.register_callback(self.inject_dependent_fault, EventType.INJECT_FAULT)
 
         for fault in self._faults:
-            fault.next_tick(tick)`
+            fault.next_tick(tick)
+```
