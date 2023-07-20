@@ -184,3 +184,42 @@ Examples for the configuration can be found in scripts/insert_fault_injection_ex
 
 ## Fault Chains
 The functionality for fault chains is not fully developed yet. The `EventBus` can distribute events within the software system, but the `FaultInjection` component is lacking the implementation for reacting on these events. 
+
+An hardcoded example for fault chains can be seen below. ⚠ This just a proof of concept ⚠
+`class FaultInjector(Component):
+    """
+    Class for fault injection. Faults can be injected into the
+    InterlockingController, the Spawner and the Wrapper
+    """
+
+    _faults: list[Fault] = []
+    _callback_called: bool = True
+
+    def __init__(self, event_bus: EventBus, priority: str):
+        super().__init__(event_bus, "HIGH")
+    def add_fault(self, fault: Fault):
+        """Adds faults that should be injected to the fault injector
+        :param json_faults: The list of faults as JSON objects
+        :type json_faults: list[str]
+        """
+        self._faults.append(fault)
+
+    def inject_dependent_fault(self, event):
+        for fault in self._faults:
+            if fault.configuration.description == "test ScheduleBlockedFault" and not self._callback_called:
+                self._callback_called = True
+                fault.inject_fault(520)
+
+
+    def next_tick(self, tick: int):
+        """Called by the wrapper to announce the next tick of the simulation
+        :param tick: The current simulation tick
+        :type tick: int
+        """
+
+        for fault in self._faults:
+            if fault.configuration.description == "test ScheduleBlockedFault":
+                self.event_bus.register_callback(self.inject_dependent_fault, EventType.INJECT_FAULT)
+
+        for fault in self._faults:
+            fault.next_tick(tick)`
