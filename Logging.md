@@ -46,16 +46,24 @@ Here are all functions listet, that can may be used by the DataScience component
 
 ## `get_departures_arrivals_of_train(run_id, train_id)`
 
-Returns a DataFrame containing all departures and arrivals of the given train in the given run.
+Returns a Dataframe containing all departures and arrivals of the given train in the given run.
 
 ## `get_departures_arrivals_all_trains(run_id)`
 
-Returns a DataFrame containing all departures and arrivals of all trains in the given run.
+Returns a Dataframe containing all departures and arrivals of all trains in the given run.
 
-## `get_block_section_times_of_train(run_id, train_id)`
+## `get_edge_times_of_train(run_id, train_id)`
 
-Returns a DataFrame containing all block section times of the given train in the given run.
+Returns a Dataframe containing all edge times of the given train in the given run.
 
-## `get_block_section_times_all_trains(run_id)`
+## `get_edge_times_all_trains(run_id)`
 
-Returns a DataFrame containing all block section times of all trains in the given run.
+Returns a Dataframe containing all edge times of all trains in the given run.
+
+## `get_train_spawn_times(run_id)`
+
+Returns a Dataframe containing all spawn events of trains in the given run.
+
+## `get_faults(run_id)`
+
+Returns a Dataframe containing all faults in the given run.
