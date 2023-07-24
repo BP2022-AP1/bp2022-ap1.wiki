@@ -1,4 +1,4 @@
-All relevant simulation results will be displayed on the Dashboard. To get a better overview of all the results, Grafana is seperated into three dashboard pages. In the first one all information about one run can be viewed, in the second one all information about all runs of a config will be displayed, and in the third dashboard you are able to see a comparison of multiple configurations.
+All relevant simulation results will be displayed on the Dashboard. To get an improved overview of all the results, Grafana is seperated into three dashboard pages. In the first one all information about one run can be viewed, in the second one all information about all runs of a config will be displayed, and in the third dashboard you are able to see a comparison of multiple configurations.
 
 ## Run based Dashboard
 
